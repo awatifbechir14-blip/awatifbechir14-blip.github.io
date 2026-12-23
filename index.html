@@ -2,528 +2,338 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio Awatif Bechir Youssouf</title>
-<meta name="description" content="Portfolio de preuves d'une étudiante de master 2 en big data et business intelligence : études de cas avec leur limite, chiffres vérifiables, parcours, compétences reliées aux projets. Python, R, SQL, PySpark, économétrie. Recherche de stage data en Île-de-France.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awatif Bechir Youssouf — données, économétrie, décision</title>
+<meta name="description" content="Awatif Bechir Youssouf, Master 2 Big Data & Business Intelligence à l'Université Sorbonne Paris Nord. Travaux d'économétrie, de business intelligence et de traitement de données en temps réel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Idée : un portfolio de preuves. Chaque affirmation est suivie de sa limite. Papier bleuté, encre marine, un seul accent safran. Alignement à gauche. */
-:root{--paper:#FFF6EE;--surface:#FFFFFF;--ink:#3A1F3D;--muted:#6A566C;--accent:#7B2D6B;--accent-ink:#7B2D6B;--accent-bg:#FFE4EC;--line:rgba(58,31,61,.25);--soft:#FCE8DA;--dark:#3A1F3D;--on-dark:#FFF6EE;--hero:#FBEBDD;--acid:#F7CF5A;--blue:#7B2D6B;--shadow:0 16px 40px -22px rgba(58,31,61,.35);
---t1:#F28FAD;--t2:#F7CF5A;--t3:#7CCBA2;--t4:#B59CE8;--t5:#F7A072;--t6:#7FBFE6;
---display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1F1226;--surface:#2B1A33;--ink:#FFF1E6;--muted:#C9B5CC;--accent:#F28FAD;--accent-ink:#F7A9C0;--accent-bg:#40222F;--line:rgba(255,241,230,.22);--soft:#33203B;--dark:#150B1A;--on-dark:#FFF1E6;--hero:#2B1A33;--blue:#F28FAD;--shadow:0 16px 40px -22px rgba(0,0,0,.6);color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#1F1226;--surface:#2B1A33;--ink:#FFF1E6;--muted:#C9B5CC;--accent:#F28FAD;--accent-ink:#F7A9C0;--accent-bg:#40222F;--line:rgba(255,241,230,.22);--soft:#33203B;--dark:#150B1A;--on-dark:#FFF1E6;--hero:#2B1A33;--blue:#F28FAD;--shadow:0 16px 40px -22px rgba(0,0,0,.6);color-scheme:dark}
+:root{
+  --paper:#FBFAF7; --ink:#1A1714; --muted:#6E665C; --rule:#DDD6CB;
+  --plate:#FFFFFF; --wash:#F3F0E9;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14120F; --ink:#EDE8E0; --muted:#9C9387; --rule:#312B24; --wash:#1C1915; color-scheme:dark;}
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--display);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-0.035em;font-weight:800}
-.ser{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em;color:var(--accent)}
-.sec h2 .ser,.contact h2 .ser{color:var(--blue)}
-p{margin:0}
-a{color:var(--accent-ink);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-[hidden]{display:none!important}
-.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:19px; line-height:1.62;
+  font-weight:300; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 
-.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:30}
-.skip:focus{left:1rem;top:1rem}
-.progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:25}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap;padding:.7rem 0}
-.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.2}
-.brand b{font-family:var(--display);font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.brand span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.top nav{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;align-items:center}
-.top nav a{color:var(--ink);text-decoration:none;font-size:.93rem;font-weight:500;padding:.2rem 0;border-bottom:2px solid transparent}
-.top nav a:hover,.top nav a.on{border-bottom-color:var(--accent)}
-.theme{font:inherit;font-size:.85rem;font-weight:600;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:.3rem .7rem;border-radius:999px;cursor:pointer}
-.theme:hover{border-color:var(--accent)}
+/* ---------- masthead ---------- */
+.mast{padding-block:clamp(56px,9vw,120px) clamp(36px,5vw,64px)}
+.mast h1{
+  font-size:clamp(42px,8.2vw,96px); line-height:.95; margin:0;
+  font-weight:300; letter-spacing:-.025em;
+}
+.mast h1 em{font-style:italic}
+.standfirst{
+  margin:clamp(22px,3vw,34px) 0 0; max-width:40ch;
+  font-size:clamp(19px,2vw,23px); line-height:1.55; color:var(--ink);
+}
+.mast-meta{
+  margin-top:clamp(24px,3vw,36px); padding-top:16px; border-top:1px solid var(--rule);
+  display:flex; flex-wrap:wrap; gap:6px 26px;
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; color:var(--muted);
+}
+.mast-meta a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+.mast-meta a:hover{border-bottom-color:var(--ink);color:var(--ink)}
 
+/* ---------- plates ---------- */
+.plate{
+  padding:clamp(48px,7vw,96px) 0; border-top:1px solid var(--rule);
+  display:grid; gap:clamp(24px,4vw,56px); align-items:start;
+}
+.plate--figleft{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.plate--figright{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.plate--figright .pbody{order:-1}
+.plate--wide{grid-template-columns:1fr}
+@media (max-width:860px){
+  .plate--figleft,.plate--figright{grid-template-columns:1fr}
+  .plate--figright .pbody{order:0}
+}
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 12px;
+}
+.plate h2{
+  font-size:clamp(27px,3.6vw,40px); line-height:1.14; margin:0 0 16px;
+  font-weight:400; letter-spacing:-.015em;
+}
+.plate h2 a{text-decoration:none;background-image:linear-gradient(var(--rule),var(--rule));
+  background-size:100% 1px;background-repeat:no-repeat;background-position:0 94%;
+  transition:background-size .25s ease}
+.plate h2 a:hover{background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px}
+.plate p{margin:0 0 15px;max-width:48ch}
+.note{color:var(--muted);font-size:17px}
+.enter{
+  display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12.5px;
+  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;
+  border-bottom:1px solid var(--ink);padding-bottom:3px;
+}
+.enter:hover{opacity:.6}
 
-.hero{background:var(--hero);color:var(--ink);padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2.5rem,5vw,3.5rem);border-bottom:1.5px solid var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--ink);border-radius:999px;padding:.3rem .8rem;margin-bottom:1.3rem;background:var(--surface)}
-.kicker{color:var(--ink)}
-.hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem)}
-.hero h1 .ser{display:block;font-size:1.04em;line-height:.98;color:var(--accent)}
-.hero .lead{margin-top:1.3rem;max-width:34rem}
-.hero .lead+.lead{margin-top:.7rem;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
-.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:var(--surface);transition:background .15s}
-.btn:hover{background:var(--soft)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--accent)}
-.weave{margin:0}
-.weave canvas{display:block;width:100%;height:auto;border-radius:22px;background:#3A1F3D;border:1.5px solid var(--ink);box-shadow:var(--shadow);cursor:pointer}
-.threads{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .8rem}
-.threads button{width:100%;font:inherit;font-size:.82rem;font-weight:700;text-align:left;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:999px;padding:.3rem .6rem;cursor:pointer;display:flex;gap:.55rem;align-items:center;line-height:1.25}
-.threads button i{flex:none;width:1.1rem;height:.7rem;border-radius:999px;background:var(--c);border:1.5px solid var(--ink)}
-.threads button:hover,.threads button.on{border-color:var(--ink);background:color-mix(in srgb,var(--c) 60%,var(--surface))}
-.weave figcaption{margin-top:.7rem;font-family:var(--mono);font-size:.72rem;color:var(--muted);min-height:2.4em}
-.strip{padding:2.4rem 0;border-bottom:1.5px solid var(--ink)}
-.strip .wrap{display:block}
-.strip dl{margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.strip dl>div{background:color-mix(in srgb,var(--t) 82%,#FFFFFF);color:#2A1530;border-radius:18px;padding:1.3rem 1.3rem 1.1rem;display:flex;flex-direction:column;min-height:11rem}
-.strip dt{font-family:var(--display);font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;color:#2A1530}
-.strip dd{margin:.7rem 0 0;font-size:1rem;line-height:1.35;font-weight:600;color:#2A1530}
-.strip dl p{margin-top:auto;padding-top:.9rem;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:#4A3050;border-top:1.5px solid rgba(42,21,48,.35)}
-.fil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.8rem}
-.fil article{background:var(--surface);border:1.5px solid var(--ink);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow)}
-.fil article:nth-child(1){border-top:7px solid var(--t1)}.fil article:nth-child(2){border-top:7px solid var(--t4)}.fil article:nth-child(3){border-top:7px solid var(--t2)}
-.fil h3{font-size:1.25rem;margin-bottom:.6rem}
-.fil p{color:var(--muted);font-size:.98rem}
+/* figures */
+figure{margin:0}
+.fig{
+  background:var(--plate); border:1px solid var(--rule); padding:10px;
+  display:block; line-height:0;
+}
+.fig img{width:100%;height:auto;display:block}
+figcaption{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);
+  margin-top:9px;line-height:1.5;
+}
+.figstack{display:grid;gap:14px}
+.figstack--2{grid-template-columns:1fr 1fr}
+@media (max-width:620px){.figstack--2{grid-template-columns:1fr}}
 
-.case.hl{outline:3px solid var(--ink);outline-offset:4px}
-.case{background:color-mix(in srgb,var(--t) 9%,var(--surface))!important;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent)!important;border-top:6px solid var(--t)!important;box-shadow:var(--shadow)!important}
-.metrics div{background:color-mix(in srgb,var(--t,var(--ink)) 28%,var(--surface))!important}
-.tools li{background:var(--surface)!important;border:1.5px solid var(--ink)}
-@media (max-width:900px){.strip dl{grid-template-columns:repeat(2,minmax(0,1fr))}.fil{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.threads{grid-template-columns:minmax(0,1fr)}}
-.sec{padding:3.2rem 0}
-.pill{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--ink);border-radius:999px;padding:.28rem .8rem;background:var(--surface);color:var(--ink);margin-bottom:1rem}
-.pill::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
-.sec h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:700}
-.sec .intro{margin-top:.7rem;max-width:42rem;color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 .6rem}
-.chip{font:inherit;font-size:.9rem;font-weight:600;padding:.38rem .85rem;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:.45rem;align-items:baseline}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--acid);border-color:var(--ink);color:#3A1F3D}
-.chip .n{font-size:.78rem;opacity:.7;font-variant-numeric:tabular-nums}
-.status{font-size:.9rem;color:var(--muted);min-height:1.4em;margin-bottom:1.1rem}
+/* typographic plates */
+.bignum{
+  font-size:clamp(56px,11vw,132px); line-height:.92; letter-spacing:-.035em;
+  font-weight:300; margin:0 0 6px;
+}
+.bignum small{display:block;font-size:clamp(15px,1.6vw,19px);letter-spacing:0;
+  color:var(--muted);margin-top:14px;font-weight:300}
+.codeplate{
+  background:var(--wash);border:1px solid var(--rule);padding:22px 24px;
+  font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto;
+  color:var(--ink);white-space:pre;
+}
+.codeplate .c{color:var(--muted)}
 
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;align-items:start}
-.case{background:var(--surface);border:1.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
-.case .head{display:flex;justify-content:space-between;gap:.75rem;align-items:baseline;flex-wrap:wrap}
-.case .when{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.badge{background:#7CCBA2;color:#1F2A24;border:1.5px solid var(--ink);font-weight:700;font-size:.72rem;padding:.08rem .55rem;border-radius:999px}
-.case h3{font-size:1.5rem}
-.case .desc{color:var(--ink)}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.6rem;margin:0}
-.metrics div{background:var(--soft);border-radius:10px;padding:.65rem .8rem}
-.metrics dt{font-size:.74rem;color:var(--muted);line-height:1.3}
-.metrics dd{margin:.15rem 0 0;font-family:var(--display);font-weight:800;letter-spacing:-.03em;font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.15}
-.limit{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .9rem}
-.limit b{display:block;font-family:var(--mono);font-size:.74rem;font-weight:500;color:var(--accent-ink);margin-bottom:.15rem}
-.limit span{font-size:.95rem;color:var(--muted)}
-.tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
-.tools li{background:var(--soft);font-size:.8rem;font-weight:600;padding:.16rem .6rem;border-radius:6px}
-details.more{border-top:1px solid var(--line);padding-top:.8rem}
-details.more summary{cursor:pointer;font-weight:600;font-size:.93rem;color:var(--accent-ink);list-style:none}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::before{content:"+ ";font-family:var(--mono)}
-details.more[open] summary::before{content:"– "}
-details.more dl{margin:.8rem 0 0;display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.55rem 1rem}
-details.more dt{font-weight:700;font-size:.88rem;color:var(--muted)}
-details.more dd{margin:0;font-size:.97rem}
+/* live monitor */
+.monitor{background:var(--plate);border:1px solid var(--rule);padding:16px}
+.monitor svg{width:100%;height:auto;display:block}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:10px}
+.mrow b{font-weight:500;color:var(--ink)}
 
-.group{margin-top:2.8rem}
-.group h3{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
-.rows{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr);gap:.5rem 2rem;padding:1.15rem 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row h4{font-size:1.12rem;font-weight:700;line-height:1.25}
-.row .when{display:block;margin-top:.3rem;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
-.row p{font-size:.98rem}
-.row .tools{margin-top:.7rem}
+/* ---------- colophon ---------- */
+.colophon{border-top:1px solid var(--rule);padding-block:clamp(48px,7vw,88px) clamp(60px,8vw,110px)}
+.colophon h2{font-size:clamp(24px,3vw,32px);font-weight:400;margin:0 0 28px;letter-spacing:-.015em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(24px,4vw,48px)}
+.cols h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;margin:0 0 12px}
+.cols p{margin:0 0 11px;font-size:17.5px;max-width:34ch}
+.cols .y{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.sign{margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:8px 26px}
+.sign a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+.sign a:hover{border-bottom-color:var(--ink);color:var(--ink)}
 
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.8rem;counter-reset:p}
-.principles li:nth-child(1){--t:var(--t1)}.principles li:nth-child(2){--t:var(--t2)}.principles li:nth-child(3){--t:var(--t3)}
-.principles li{list-style:none;border-top:8px solid var(--t);padding-top:1rem;counter-increment:p}
-.principles li::before{content:"0" counter(p);font-family:var(--mono);font-size:.78rem;color:var(--accent-ink);display:block;margin-bottom:.4rem}
-.principles h3{font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
-.principles p{color:var(--muted);font-size:.98rem}
-.principles{margin-left:0;padding:0}
-
-.alt{background:var(--soft);border-block:2px solid var(--ink)}
-.proof{margin:1.8rem 0 0;display:grid;gap:0}
-.proof>div{display:grid;grid-template-columns:12rem minmax(0,1fr) minmax(0,15rem);gap:.4rem 2rem;padding:1rem 0;border-top:1px solid var(--line)}
-.proof>div:last-child{border-bottom:1px solid var(--line)}
-.proof dt{font-weight:700;color:var(--accent-ink)}
-.proof dd{margin:0}
-.proof .p{font-size:.88rem;color:var(--muted)}
-.soft{color:var(--muted);font-size:.93rem}
-
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4rem);margin-top:2rem}
-.two h3{font-size:1.35rem;font-weight:700;margin-bottom:1rem}
-.tl{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
-.tl li{position:relative;padding-bottom:1.35rem}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:calc(-1.4rem - 6px);top:.55rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tl time{display:block;font-family:var(--mono);font-size:.78rem;color:var(--accent-ink)}
-.tl strong{display:block;font-weight:700}
-.tl span{color:var(--muted);font-size:.97rem}
-.naira{margin-top:2.5rem;padding:1.4rem 1.5rem;border-radius:14px;background:var(--soft);display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:.5rem 2rem;align-items:baseline}
-.naira h3{font-size:1.3rem;font-weight:700}
-
-.contact{background:var(--dark);border-top:2px solid var(--ink);color:var(--on-dark);padding:3.4rem 0}
-.contact h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:700}
-.contact p{margin-top:.8rem;max-width:38rem;color:#C2CCE0}
-.contact .links{display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;margin-top:1.6rem}
-.contact a{color:#fff;font-weight:600;text-underline-offset:4px}
-.contact .btn{border-color:#F1EEE6;color:#F1EEE6;background:transparent}
-.contact .btn.primary{background:#F7CF5A;border-color:#F7CF5A;color:#3A1F3D}
-.contact .btn:hover{background:rgba(255,255,255,.12)}
-.contact .btn.primary:hover{background:#FBDF86}
-.contact a:focus-visible{outline-color:#F7CF5A}
-.foot{padding:1.3rem 0;font-size:.86rem;color:var(--muted)}
-
-@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.principles{grid-template-columns:minmax(0,1fr)}.proof>div{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:820px){.cases{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.naira{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.case{padding:1.2rem}details.more dl{grid-template-columns:minmax(0,1fr);gap:.1rem}details.more dd{margin-bottom:.5rem}}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
-<body id="top">
-<div class="progress" id="progress" aria-hidden="true"></div>
-<a class="skip" href="#projets">Aller aux projets</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top"><b>Awatif Bechir Youssouf</b><span>Portfolio de preuves / 2026</span></a>
-    <nav aria-label="Sections">
-      <a href="#projets">Projets</a>
-      <a href="#principes">Principes</a>
-      <a href="#competences">Compétences</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#contact">Contact</a>
-      <button type="button" class="theme" id="theme" aria-pressed="false">Mode sombre</button>
-    </nav>
+<body>
+
+<header class="wrap mast">
+  <h1>Awatif<br>Bechir <em>Youssouf</em></h1>
+  <p class="standfirst">Je travaille sur des données : les nettoyer, les modéliser, et en sortir une décision que quelqu'un peut prendre. Mathématiques et économie en licence, big data et business intelligence en master.</p>
+  <div class="mast-meta">
+    <span>Master 2 BIDABI · Université Sorbonne Paris Nord</span>
+    <span>Stage de fin d'études · 6 mois · dès début 2027</span>
+    <a href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
+    <a href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
+    <a href="https://github.com/awatifbechir14-blip">GitHub</a>
   </div>
 </header>
 
-<section class="hero" aria-labelledby="titre">
-  <div class="wrap">
-    <div class="copy">
-      <p class="kicker">Master 2 BIDABI · stage dès mars 2027</p>
-      <h1 id="titre">Je tisse des données <span class="ser">en décisions lisibles.</span></h1>
-      <p class="lead">Je m'appelle Awatif. Étudiante en Master 2 Big Data, Analyse et Business Intelligence, je cherche mon stage de fin d'études en data ou en business intelligence : 6 mois dès début 2027, en Île-de-France.</p>
-      <p class="lead">Chaque fil du tissage est un de mes projets. Passez dessus pour le retrouver, ma part comprise.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projets">Voir les projets</a>
-        <a class="btn" href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
-        <a class="btn" href="https://github.com/awatifbechir14-blip">GitHub</a>
-      </div>
+<main class="wrap">
+
+  <!-- 1. KAFKA -->
+  <section class="plate plate--figright rv">
+    <div class="pbody">
+      <p class="eyebrow">Temps réel · Master 2</p>
+      <h2><a href="projets/pipeline-tension-arterielle.html">Surveiller une tension artérielle sans attendre demain matin</a></h2>
+      <p>Un capteur émet une mesure par seconde au format FHIR. Kafka la transporte, un consommateur la teste contre quatre seuils cliniques, Elasticsearch la garde, Kibana la montre. Entre la mesure et l'alerte : une seconde.</p>
+      <p class="note">Ce qui m'a occupée le plus longtemps n'était pas le code mais les seuils : trop larges, l'alerte ne sert à rien ; trop serrés, le tableau de bord clignote en permanence.</p>
+      <a class="enter" href="projets/pipeline-tension-arterielle.html">Entrer dans le projet →</a>
     </div>
-    <figure class="weave" aria-label="Tissage : chaque bande de couleur représente un de mes six projets détaillés">
-      <canvas id="weave" width="520" height="420" aria-hidden="true"></canvas>
-      <ul class="threads" id="threads"></ul>
-      <figcaption id="wcap">Survolez un fil pour le lire. Cliquez pour ouvrir le projet.</figcaption>
+    <figure>
+      <div class="monitor">
+        <svg viewBox="0 0 520 170" role="img" aria-label="Courbe de tension systolique simulée avec seuil d'alerte">
+          <line x1="0" y1="59" x2="520" y2="59" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="3 4"/>
+          <text x="4" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity=".5">140 — seuil haut</text>
+          <path id="mline" fill="none" stroke="#1270A8" stroke-width="2" stroke-linejoin="round"/>
+          <circle id="mdot" r="3.5" fill="#1270A8"/>
+        </svg>
+        <div class="mrow"><span>systolique</span><span><b id="mval">—</b> mmHg</span></div>
+      </div>
+      <figcaption>fig. 1 — reconstruction de la détection, rejouée dans le navigateur</figcaption>
     </figure>
-  </div>
-</section>
+  </section>
 
-<section class="strip" aria-labelledby="h-console">
-  <div class="wrap">
-    <h2 id="h-console" class="pill">En chiffres</h2>
-    <p class="intro" style="margin-top:0">Ce que mes projets ont réellement traité, écrit ou réuni.</p>
-    <dl>
-      <div style="--t:var(--t1)"><dt>910 416</dt><dd>lignes de données traitées</dd><p>Homicides FBI, PySpark</p></div>
-      <div style="--t:var(--t2)"><dt>28 ans</dt><dd>de données réunies en un seul panel</dd><p>Aide au développement, 3 sources</p></div>
-      <div style="--t:var(--t3)"><dt>481</dt><dd>répondants analysés dans une enquête</dd><p>Réseaux sociaux et bien-être, Python</p></div>
-      <div style="--t:var(--t4)"><dt>6</dt><dd>études de cas détaillées, avec ma part et leur limite</dd><p>13 réalisations au total</p></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec" id="projets" aria-labelledby="h-projets">
-  <div class="wrap">
-    <p class="pill">Preuves choisies · 6 études de cas</p>
-    <h2 id="h-projets">Des études de cas qui montrent <span class="ser">la part de chacun.</span></h2>
-    <p class="intro">Six projets, avec ma part et une ligne « Limite » qui dit ce que le projet ne démontre pas. Les autres réalisations de ma formation suivent.</p>
-    <p class="intro" style="margin-top:.5rem">Le code de mes projets est sur <a href="https://github.com/awatifbechir14-blip">mon GitHub</a>.</p>
-    <div class="filters" role="group" aria-label="Filtrer les projets">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tous</button>
-      <button type="button" class="chip" data-filter="python" aria-pressed="false">Python</button>
-      <button type="button" class="chip" data-filter="r" aria-pressed="false">R</button>
-      <button type="button" class="chip" data-filter="sql" aria-pressed="false">SQL</button>
-      <button type="button" class="chip" data-filter="bigdata" aria-pressed="false">Big data</button>
-      <button type="button" class="chip" data-filter="econometrie" aria-pressed="false">Économétrie</button>
-      <button type="button" class="chip" data-filter="ml" aria-pressed="false">Machine learning</button>
-      <button type="button" class="chip" data-filter="projet" aria-pressed="false">Projet et conseil</button>
-    </div>
-    <p class="status" id="filter-status" aria-live="polite">13 projets affichés</p>
-
-    <div class="group" data-group style="margin-top:0">
-      <div class="cases">
-
-        <article class="case" id="p1" style="--t:var(--t1)" data-tags="projet">
-          <div class="head"><span class="when">Master 2 · 2026-2027 · équipe de 5</span><span class="badge">En cours</span></div>
-          <h3>Mission SAFA : diagnostic des données et cahier des charges</h3>
-          <p class="desc">Mission de conseil pour l'association SAFA, autour des données de ses trois dispositifs d'accompagnement, avec deux étudiants du master Conseil en entreprise.</p>
-          <dl class="metrics">
-            <div><dt>Dispositifs analysés</dt><dd>3</dd></div>
-            <div><dt>Équipe</dt><dd>3 + 2</dd></div>
-            <div><dt>Comité de pilotage</dt><dd>15 déc. 2026</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>La solution proposée (application Power Apps, Dataverse, Power BI) est une recommandation à valider avec SAFA. Elle n'est pas développée.</span></p>
-          <ul class="tools"><li>Analyse des besoins</li><li>Cahier des charges</li><li>Canva</li></ul>
-          <details class="more"><summary>Ma part</summary>
-            <dl><dt>Données</dt><dd>Diagnostic des données et des outils déjà utilisés. Données pseudonymisées dans la solution proposée.</dd>
-            <dt>Ma part</dt><dd>Diagnostic, analyse des besoins (workflow et dispositifs), cahier des charges fonctionnel avec l'équipe, support de présentation sur Canva.</dd></dl>
-          </details>
-        </article>
-
-        <article class="case" id="p2" style="--t:var(--t2)" data-tags="econometrie">
-          <div class="head"><span class="when">Master 2 · économétrie · groupe de 3</span><span class="badge">En cours</span></div>
-          <h3>Aide publique au développement et croissance en Afrique</h3>
-          <p class="desc">L'effet sur la croissance diffère-t-il selon la forme de l'aide : dons, prêts ou annulations de dette ? Étude sur un panel de 1996 à 2023.</p>
-          <dl class="metrics">
-            <div><dt>Sources</dt><dd>3</dd></div>
-            <div><dt>Période</dt><dd>1996–2023</dd></div>
-            <div><dt>Soutenance</dt><dd>10 + 5 min</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>L'estimation est en cours. Ma part est la collecte, le nettoyage et la fusion des données, pas l'estimation.</span></p>
-          <ul class="tools"><li>Données de panel</li><li>Nettoyage et fusion</li></ul>
-          <details class="more"><summary>Données et ma part</summary>
-            <dl><dt>Données</dt><dd>OCDE (DAC2A), Banque mondiale (WDI), UCDP/PRIO.</dd>
-            <dt>Ma part</dt><dd>Fusion des trois sources en un seul panel. Mes deux coéquipiers prennent le cadrage théorique et l'estimation.</dd></dl>
-          </details>
-        </article>
-
-        <article class="case" id="p3" style="--t:var(--t3)" data-tags="r econometrie">
-          <div class="head"><span class="when">Cours d'économétrie · projet rendu</span></div>
-          <h3>Modèles logit sous R : produits Yuka et EURO STOXX 600</h3>
-          <p class="desc">Deux études avec des variables qualitatives : un logit ordonné sur un jeu de données Yuka, puis un logit binaire sur les entreprises de l'EURO STOXX 600.</p>
-          <dl class="metrics">
-            <div><dt>AUC (partie 1)</dt><dd>0,9967</dd></div>
-            <div><dt>Pseudo-R²</dt><dd>0,875</dd></div>
-            <div><dt>Variables significatives (partie 2)</dt><dd>3</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>En partie 2, l'AIC retient le modèle 2 et le BIC le modèle 1. Je présente les deux, sans trancher au-delà de ce que les critères disent.</span></p>
-          <ul class="tools"><li>R</li><li>Logit ordonné</li><li>Logit binaire</li><li>AIC et BIC</li></ul>
-          <details class="more"><summary>Ma part</summary>
-            <dl><dt>Ma part</dt><dd>Estimation et interprétation des modèles sous R.</dd>
-            <dt>Résultat</dt><dd>Trois variables significatives : bénéfice par action, logarithme de l'effectif, indicatrice RSE.</dd></dl>
-          </details>
-        </article>
-
-        <article class="case" id="p4" style="--t:var(--t4)" data-tags="python bigdata">
-          <div class="head"><span class="when">Big data et streaming · binôme</span></div>
-          <h3>Surveillance cardiaque en temps réel</h3>
-          <p class="desc">Suivre la tension artérielle avec une chaîne de traitement de flux : Kafka transporte les mesures, Elasticsearch les indexe, Kibana les affiche.</p>
-          <dl class="metrics">
-            <div><dt>Briques</dt><dd>4</dd></div>
-            <div><dt>Elasticsearch</dt><dd>8.11.0</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>Le livrable est un tableau de bord qui suit les mesures au fil de leur arrivée. Ce n'est pas un système médical.</span></p>
-          <ul class="tools"><li>Python</li><li>Kafka</li><li>Elasticsearch</li><li>Kibana</li><li>Docker</li></ul>
-          <details class="more"><summary>Ma part</summary>
-            <dl><dt>Ma part</dt><dd>Mise en route de la chaîne sous Docker (dépannage, création des index) et construction du tableau de bord Kibana « Système de Surveillance Cardiaque ».</dd></dl>
-          </details>
-        </article>
-
-        <article class="case" id="p5" style="--t:var(--t5)" data-tags="python bigdata">
-          <div class="head"><span class="when">Master 1 · 2025-2026 · groupe</span></div>
-          <h3>Homicides aux États-Unis avec PySpark</h3>
-          <p class="desc">Analyse exploratoire d'un jeu de données d'homicides du FBI (UCR) sur près de cinquante ans, traité avec PySpark sur Google Colab.</p>
-          <dl class="metrics">
-            <div><dt>Lignes</dt><dd>910 416</dd></div>
-            <div><dt>Période</dt><dd>1976–2024</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>Analyse exploratoire uniquement : aucun modèle prédictif, aucune explication causale.</span></p>
-          <ul class="tools"><li>PySpark</li><li>Python</li><li>Google Colab</li></ul>
-          <details class="more"><summary>Ma part</summary>
-            <dl><dt>Ma part</dt><dd>L'analyse exploratoire et la présentation orale des résultats.</dd></dl>
-          </details>
-        </article>
-
-        <article class="case" id="p6" style="--t:var(--t6)" data-tags="python ml">
-          <div class="head"><span class="when">Master 2 · programmation épurée · groupe de 3</span></div>
-          <h3>Détecteur d'anomalies et de fraude</h3>
-          <p class="desc">Application en ligne de commande qui repère des transactions suspectes, écrite en Python orienté objet selon les principes du Clean Code.</p>
-          <dl class="metrics">
-            <div><dt>Détecteurs à règles</dt><dd>3</dd></div>
-            <div><dt>Détecteur ML</dt><dd>LOF</dd></div>
-          </dl>
-          <p class="limit"><b>LIMITE</b><span>Les transactions sont générées par un script Python, pas issues d'un vrai système de paiement.</span></p>
-          <ul class="tools"><li>Python</li><li>POO</li><li>Git et GitHub</li><li>LOF</li></ul>
-          <details class="more"><summary>Ma part et refactoring</summary>
-            <dl><dt>Ma part</dt><dd>Les données, les détecteurs à règles (seuil, fréquence, lieu), puis le détecteur LOF pour la version 3.</dd>
-            <dt>Refactoring</dt><dd>Une classe <code>Detecteur</code> pleine de <code>if/elif</code> devient une classe par détecteur (héritage, polymorphisme, principe ouvert/fermé). Une branche Git par membre.</dd></dl>
-          </details>
-        </article>
-
+  <!-- 2. ECONOMETRIE -->
+  <section class="plate plate--figleft rv">
+    <figure>
+      <div class="figstack">
+        <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/econometrie-qualitative-logit-r/main/graphiques_rapport/figure7_courbe_roc.png" alt="Courbe ROC du modèle logit, AUC = 0,741" loading="lazy"></span>
+        <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/econometrie-qualitative-logit-r/main/graphiques_rapport/figure8_effets_marginaux.png" alt="Effets marginaux moyens du modèle logit complet" loading="lazy"></span>
       </div>
+      <figcaption>fig. 2, 3 — sorties R brutes, telles que produites pour le rapport</figcaption>
+    </figure>
+    <div class="pbody">
+      <p class="eyebrow">Économétrie qualitative · R</p>
+      <h2><a href="projets/logit-rse.html">Qu'est-ce qui décide une entreprise à répondre sur sa politique RSE&nbsp;?</a></h2>
+      <p>552 entreprises, une variable binaire : répondre ou non à l'enquête. Trois modèles logit emboîtés, comparés par AIC et BIC, puis les effets marginaux pour lire les coefficients en points de probabilité.</p>
+      <p class="note">Le modèle retenu classe correctement sept cas sur dix. L'existence d'un comité RSE pèse plus que la taille de l'entreprise — c'était le résultat intéressant, et il tient.</p>
+      <a class="enter" href="projets/logit-rse.html">Entrer dans le projet →</a>
     </div>
+  </section>
 
-    <div class="group" data-group>
-      <h3>Autres réalisations</h3>
-      <ul class="rows">
-        <li class="row" data-tags="sql python"><div><h4>Analyse SQL de la base ClassicModels</h4><span class="when">Base de données</span></div><div><p>SQL avancé avec fonctions de fenêtrage, procédures stockées et triggers sous MySQL, puis visualisations en Python.</p><ul class="tools"><li>MySQL</li><li>SQL</li><li>Python</li></ul></div></li>
-        <li class="row" data-tags="python ml"><div><h4>Projet MLOps : pipelines et modèles versionnés</h4><span class="when">Projet du semestre</span></div><div><p>Structure de projet Cookiecutter, pipeline de traduction HuggingFace avec intégration continue, fine-tuning d'un ResNet18, versionnage des données et des modèles avec DVC, publication des modèles sur GitHub.</p><ul class="tools"><li>Python</li><li>HuggingFace</li><li>DVC</li><li>CI/CD</li><li>GitHub</li></ul></div></li>
-        <li class="row" data-tags="python"><div><h4>Réseaux sociaux et bien-être mental</h4><span class="when">Binôme · 481 répondants</span></div><div><p>Question : dans quelle mesure l'intensité d'utilisation et les comportements liés aux réseaux sociaux sont-ils associés au bien-être mental, et certains profils sont-ils plus vulnérables ? Ma part : nettoyage des données, statistiques descriptives et exploration visuelle. Mon binôme a pris le clustering et la modélisation.</p><ul class="tools"><li>Python</li><li>Statistiques descriptives</li><li>Visualisation</li></ul></div></li>
-        <li class="row" data-tags="python"><div><h4>Étude de marché sur l'équilibre de vie étudiante</h4><span class="when">72 répondants</span></div><div><p>Enquête sur l'équilibre entre études et travail chez les étudiants, avec analyse descriptive des 72 réponses en Python.</p><ul class="tools"><li>Python</li><li>Analyse descriptive</li></ul></div></li>
-        <li class="row" data-tags="projet"><div><h4>Conduite de projet : journée sportive inter-campus</h4><span class="when">Master 1 · groupe de 3</span></div><div><p>Organisation d'une journée sportive sur le campus de Villetaneuse : QQOQCP, triangle QCD, WBS, diagramme de Gantt sur 9 semaines, matrice RACI, matrice des risques, budget prévisionnel de 5 000 € et plan de financement. Objectifs de réussite : au moins 200 participants, 3 campus représentés, satisfaction d'au moins 4 sur 5, écart budgétaire de ±10 % au plus.</p><ul class="tools"><li>Gantt</li><li>WBS</li><li>RACI</li><li>Gestion des risques</li></ul></div></li>
-        <li class="row" data-tags="projet"><div><h4>UniGo : application de covoiturage étudiant</h4><span class="when">Master 1 · MasterLab · groupe de 8</span></div><div><p>Ma part : la conception, le cahier des charges et le dossier fonctionnel. Livrables : architecture fonctionnelle, schémas de workflows, maquettes mobiles, tables de données et diagrammes de navigation. L'application n'a pas été développée.</p><ul class="tools"><li>Cahier des charges</li><li>Maquettes</li><li>draw.io</li></ul></div></li>
-        <li class="row" data-tags="r econometrie"><div><h4>Séries temporelles</h4><span class="when">Master 1 · économétrie</span></div><div><p>Modèles ARMA et ARIMA sous R, vus en cours d'économétrie.</p><ul class="tools"><li>R</li><li>ARMA</li><li>ARIMA</li></ul></div></li>
-      </ul>
+  <!-- 3. CLASSICMODELS -->
+  <section class="plate plate--wide rv">
+    <div class="pbody">
+      <p class="eyebrow">Business intelligence · SQL</p>
+      <h2><a href="projets/classicmodels.html">Lire un chiffre d'affaires jusqu'au produit qui manque en stock</a></h2>
+      <p>Base ClassicModels, huit tables. J'ai écrit les requêtes qui répondent aux questions qu'un responsable des ventes pose vraiment : quels produits partent, quels clients portent le chiffre, et lesquels des vingt produits les plus vendus passent sous le seuil de réapprovisionnement.</p>
+      <a class="enter" href="projets/classicmodels.html">Entrer dans le projet →</a>
+    </div>
+    <figure>
+      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/classicmodels-analysis/main/visualizations/ventes_par_mois.png" alt="Évolution des ventes par mois, deux pics marqués en fin d'année" loading="lazy"></span>
+      <figcaption>fig. 4 — les deux pics de novembre sont ce qui a orienté toute l'analyse suivante</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. UNIGO -->
+  <section class="plate plate--figright rv">
+    <div class="pbody">
+      <p class="eyebrow">Conception · Master 1</p>
+      <h2><a href="projets/unigo.html">UniGo, une application de covoiturage étudiant qui n'a jamais été codée</a></h2>
+      <p>Onze étapes, de la connexion par l'ENT jusqu'à l'évaluation mutuelle, en passant par le QR code scanné à la montée et le paiement déclenché à la clôture du trajet. Cahier des charges, parcours, navigation, modèle de données.</p>
+      <p class="note">Je préfère le dire : le projet s'est arrêté à la conception. Ce que vous verrez est ce que nous avions spécifié, pas une application en service.</p>
+      <a class="enter" href="projets/unigo.html">Parcourir les onze étapes →</a>
+    </div>
+    <figure>
+      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/02_parcours_utilisateur.png" alt="Parcours utilisateur UniGo en onze étapes" loading="lazy"></span>
+      <figcaption>fig. 5 — parcours utilisateur, passager et conducteur</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5. PYSPARK -->
+  <section class="plate plate--figleft rv">
+    <div class="pbody" style="align-self:center">
+      <p class="bignum">910&nbsp;416<small>homicides enregistrés par le FBI entre 1980 et 2014, l'échantillon sur lequel nous avons appris PySpark.</small></p>
+    </div>
+    <div class="pbody">
+      <p class="eyebrow">Traitement distribué · PySpark</p>
+      <h2><a href="projets/pyspark-homicides.html">Quand le fichier ne tient plus en mémoire</a></h2>
+      <p>Analyse exploratoire sur Google Colab : chargement, typage, agrégations par État, par année, par relation entre victime et auteur. L'intérêt du projet n'était pas le résultat criminologique mais le changement de méthode qu'impose le volume.</p>
+      <a class="enter" href="projets/pyspark-homicides.html">Entrer dans le projet →</a>
+    </div>
+  </section>
+
+  <!-- 6. FRAUDE -->
+  <section class="plate plate--figright rv">
+    <div class="pbody">
+      <p class="eyebrow">Programmation épurée · Python</p>
+      <h2><a href="projets/detecteur-fraude.html">Un détecteur d'anomalies écrit pour être relu</a></h2>
+      <p>Projet de groupe sur le code propre : objets, responsabilités séparées, tests. La contrainte n'était pas de détecter la fraude le mieux possible, mais d'écrire un code qu'un autre développeur reprend sans explication orale.</p>
+      <a class="enter" href="projets/detecteur-fraude.html">Entrer dans le projet →</a>
+    </div>
+    <figure>
+      <div class="codeplate"><span class="c"># la règle, telle qu'elle est écrite</span>
+def detecter_anomalies(systolic, diastolic):
+    anomalies = []
+    if systolic &gt; 140:
+        anomalies.append("hypertension_systolique")
+    elif systolic &lt; 90:
+        anomalies.append("hypotension_systolique")
+    <span class="c">...</span>
+    return anomalies</div>
+      <figcaption>fig. 6 — quatre seuils, aucune dépendance, testable en une ligne</figcaption>
+    </figure>
+  </section>
+
+  <!-- 7. SAFA -->
+  <section class="plate plate--wide rv">
+    <div class="pbody">
+      <p class="eyebrow">Mission startup · en cours</p>
+      <h2>SAFA — accompagner une jeune entreprise sur ses données</h2>
+      <p>Équipe de cinq, étudiants du master data et du master conseil. Mission en cours : comprendre le besoin, cadrer ce qui est mesurable, proposer ce qui peut être suivi sans y passer la semaine.</p>
+      <p class="note">Je mettrai cette page à jour quand la mission sera rendue. Écrire les conclusions avant de les avoir n'aurait pas de sens.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap colophon">
+  <h2>Le reste du dossier</h2>
+  <div class="cols">
+    <div>
+      <h3>Formation</h3>
+      <p>Master Économie de l'entreprise et des marchés, parcours Big Data, Analyse &amp; Business Intelligence<span class="y"><br>Université Sorbonne Paris Nord · 2025–2027</span></p>
+      <p>Double licence Mathématiques–Économie<span class="y"><br>Université Évry Paris-Saclay · 2022–2025</span></p>
+      <p>Baccalauréat, mathématiques et physique-chimie<span class="y"><br>Lycée Gaspard Monge · 2022</span></p>
+    </div>
+    <div>
+      <h3>Expérience</h3>
+      <p>Crédit clients, centre de traitement des retours<span class="y"><br>Hachette, Longjumeau · mai–juin 2026</span></p>
+      <p>Adhérente<span class="y"><br>UNICEF · depuis mars 2024</span></p>
+      <p>Organisation d'une journée sportive inter-campus<span class="y"><br>Conduite de projet, M1 · 2026</span></p>
+    </div>
+    <div>
+      <h3>Outils</h3>
+      <p>Python, R, SQL, PySpark<br>pandas, scikit-learn, Gensim<br>Kafka, Elasticsearch, Kibana<br>Power BI (en formation), Excel, Git</p>
+      <p class="y">Certification Microsoft Power BI et Dataiku Core Designer en préparation.</p>
+    </div>
+    <div>
+      <h3>Ce que je cherche</h3>
+      <p>Un stage de fin d'études de six mois, dès début 2027, en data analyse, business intelligence ou data science.</p>
+      <p>Île-de-France.</p>
     </div>
   </div>
-</section>
-
-<section class="sec alt" id="principes" aria-labelledby="h-principes">
-  <div class="wrap">
-    <p class="pill">Façon de travailler</p>
-    <h2 id="h-principes">Trois principes, <span class="ser">sans exception.</span></h2>
-    <ol class="principles">
-      <li><h3>Dire ma part</h3><p>Dans un projet collectif, j'écris ce que j'ai fait moi-même et ce que mes coéquipiers ont pris.</p></li>
-      <li><h3>Écrire ce qui n'est pas fini</h3><p>Un projet en cours porte la mention « en cours ». Une recommandation reste une recommandation tant qu'elle n'est pas développée.</p></li>
-      <li><h3>Rendre le résultat lisible</h3><p>Un tableau de bord, un cahier des charges ou une présentation orale servent à décider. Je les prépare pour la personne qui les lira.</p></li>
-    </ol>
+  <div class="sign">
+    <span>Villetaneuse</span>
+    <a href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
+    <span>07 53 69 00 02</span>
+    <a href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">linkedin.com/in/awatif-bechir-youssouf</a>
+    <a href="https://github.com/awatifbechir14-blip">github.com/awatifbechir14-blip</a>
   </div>
-</section>
-
-<section class="sec" id="competences" aria-labelledby="h-comp">
-  <div class="wrap">
-    <p class="pill">Compétences avec preuves</p>
-    <h2 id="h-comp">Chaque compétence, <span class="ser">un projet pour la prouver.</span></h2>
-    <p class="intro">Chaque ligne renvoie à un projet de la page. Ce qui est encore en apprentissage est écrit comme tel.</p>
-    <dl class="proof">
-      <div><dt>Langages</dt><dd>Python (pandas, seaborn, PySpark), R, SQL (MySQL), notions de C acquises en licence</dd><dd class="p">ClassicModels, logit sous R, PySpark</dd></div>
-      <div><dt>Statistiques et économétrie</dt><dd>Statistiques descriptives, séries temporelles (ARMA, ARIMA), logit ordonné et binaire, données de panel <span class="soft">(projet en cours)</span></dd><dd class="p">Logit Yuka et EURO STOXX 600, aide au développement</dd></div>
-      <div><dt>Big data et ingénierie</dt><dd>PySpark, Kafka, Elasticsearch, Docker, Git et GitHub, DVC, intégration continue</dd><dd class="p">Surveillance cardiaque, MLOps, PySpark</dd></div>
-      <div><dt>Visualisation et BI</dt><dd>Kibana, Power BI avec DAX et Power Query <span class="soft">(en formation)</span>, Excel <span class="soft">(niveau de base)</span>, Canva, PowerPoint</dd><dd class="p">Surveillance cardiaque, mission SAFA</dd></div>
-      <div><dt>Machine learning</dt><dd>Pipeline HuggingFace, fine-tuning de ResNet18, détection d'anomalies</dd><dd class="p">MLOps, détecteur de fraude</dd></div>
-      <div><dt>Conduite de projet</dt><dd>Cahier des charges, dossier fonctionnel, QQOQCP, WBS, diagramme de Gantt, matrice RACI, matrice des risques</dd><dd class="p">Journée sportive, UniGo, mission SAFA</dd></div>
-      <div><dt>Certification</dt><dd>Microsoft Power BI et Dataiku Core Designer <span class="soft">(en préparation)</span></dd><dd class="p">En cours</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec alt" id="parcours" aria-labelledby="h-parcours">
-  <div class="wrap">
-    <p class="pill">Formation et expérience</p>
-    <h2 id="h-parcours">Un parcours <span class="ser">en maths, économie et data.</span></h2>
-    <div class="two">
-      <div>
-        <h3>Formation</h3>
-        <ol class="tl">
-          <li><time>2026 à 2027</time><strong>Master 2 Économie de l'entreprise et des marchés</strong><span>Parcours Big Data, Analyse et Business Intelligence (BIDABI), Université Sorbonne Paris Nord, Villetaneuse</span></li>
-          <li><time>2025 à 2026</time><strong>Master 1, même parcours</strong><span>Université Sorbonne Paris Nord, Villetaneuse</span></li>
-          <li><time>2022 à 2025</time><strong>Double licence Mathématiques et Économie</strong><span>Université d'Évry Paris-Saclay</span></li>
-          <li><time>2022</time><strong>Baccalauréat, mathématiques et physique-chimie</strong><span>Lycée Gaspard Monge</span></li>
-        </ol>
-      </div>
-      <div>
-        <h3>Expérience et engagement</h3>
-        <ol class="tl">
-          <li><time>Mai à juin 2026</time><strong>Crédit clients, en intérim</strong><span>Hachette, Centre de traitement des retours, Longjumeau</span></li>
-          <li><time>En parallèle</time><strong>Entrepreneure</strong><span>Je développe un projet de marque personnel, à côté de mes études.</span></li>
-          <li><time>Engagement associatif</time><strong>UNICEF</strong><span>Membre de l'association</span></li>
-        </ol>
-      </div>
-    </div>
-    
-  </div>
-</section>
-
-<section class="contact" id="contact" aria-labelledby="h-contact">
-  <div class="wrap">
-    <h2 id="h-contact">Parlons de mon <span class="ser" style="color:#F7CF5A">prochain stage data.</span></h2>
-    <p>Je cherche mon stage de fin d'études en data ou en business intelligence : 6 mois dès début 2027, en Île-de-France. Un message avec le nom de l'entreprise et le poste suffit, je réponds avec mon CV adapté.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
-      <a class="btn" href="https://github.com/awatifbechir14-blip">GitHub</a>
-    </div>
-  </div>
-</section>
-<footer class="foot"><div class="wrap">Mis à jour en décembre 2026.</div></footer>
+</footer>
 
 <script>
 (function(){
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Filtres */
-  var cases=[].slice.call(document.querySelectorAll('[data-tags]'));
-  var chips=[].slice.call(document.querySelectorAll('button[data-filter]'));
-  var groups=[].slice.call(document.querySelectorAll('[data-group]'));
-  var status=document.getElementById('filter-status');
-  function has(el,t){return (' '+el.getAttribute('data-tags')+' ').indexOf(' '+t+' ')>-1;}
-  chips.forEach(function(c){
-    var f=c.getAttribute('data-filter');
-    var n=f==='all'?cases.length:cases.filter(function(e){return has(e,f);}).length;
-    var s=document.createElement('span');s.className='n';s.textContent=n;c.appendChild(s);
-  });
-  function apply(f,label){
-    var shown=0;
-    cases.forEach(function(e){var ok=f==='all'||has(e,f);e.hidden=!ok;if(ok)shown++;});
-    groups.forEach(function(g){g.hidden=!g.querySelector('[data-tags]:not([hidden])');});
-    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===f?'true':'false');});
-    status.textContent=shown+(shown>1?' projets affichés':' projet affiché')+(f==='all'?'':' pour « '+label+' »');
-  }
-  chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-filter'),c.firstChild.textContent);});});
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-
-  /* Tissage : un fil par étude de cas */
-  var names=['Mission SAFA','Aide au développement','Logit sous R','Surveillance cardiaque','PySpark','Détection de fraude'];
-  var cols=['#F28FAD','#F7CF5A','#7CCBA2','#B59CE8','#F7A072','#7FBFE6'];
-  var cv=document.getElementById('weave'),ctx=cv.getContext('2d');
-  var list=document.getElementById('threads'),cap=document.getElementById('wcap');
-  var dpr=Math.min(window.devicePixelRatio||1,2),W=520,H=420;
-  cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
-  var COLS=28,PER=3,ROWS=names.length*PER,cw=W/COLS,rh=H/ROWS,active=-1;
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    for(var r=0;r<ROWS;r++){
-      var b=Math.floor(r/PER),on=active<0||active===b;
-      ctx.globalAlpha=on?1:.22;
-      for(var c=0;c<COLS;c++){
-        var x=c*cw,y=r*rh,warpOver=((r+c)%4)<2;
-        function weft(){ctx.fillStyle=cols[b];ctx.fillRect(x,y+1,cw+.5,rh-2);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x,y+1,cw+.5,2);}
-        function warp(){ctx.fillStyle='#FFF1DF';ctx.fillRect(x+2,y,cw-4,rh+.5);ctx.fillStyle='rgba(0,0,0,.14)';ctx.fillRect(x+cw-4,y,2,rh+.5);}
-        if(warpOver){weft();warp();}else{warp();weft();}
-      }
-    }
-    ctx.globalAlpha=1;
+  // mini-moniteur : série pseudo-aléatoire stable, pas de données réelles
+  var line=document.getElementById('mline'), dot=document.getElementById('mdot'), val=document.getElementById('mval');
+  if(!line) return;
+  var W=520,H=170,n=72,lo=85,hi=165;
+  var y=function(v){ return H-8-(v-lo)/(hi-lo)*(H-20); };
+  var seed=7, rnd=function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
+  var d=[],cur=118;
+  for(var i=0;i<n;i++){ cur+=(rnd()-.5)*9; if(i===44) cur=147; if(i===45) cur=152; cur=Math.max(96,Math.min(158,cur)); d.push(cur); }
+  var k=0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(upTo){
+    var p='';
+    for(var i=0;i<=upTo;i++){ p+=(i?'L':'M')+(i*(W/(n-1))).toFixed(1)+' '+y(d[i]).toFixed(1); }
+    line.setAttribute('d',p);
+    dot.setAttribute('cx',(upTo*(W/(n-1))).toFixed(1)); dot.setAttribute('cy',y(d[upTo]).toFixed(1));
+    dot.setAttribute('fill', d[upTo]>140 ? '#B4543A' : '#1270A8');
+    val.textContent=Math.round(d[upTo]);
   }
-  names.forEach(function(n,i){
-    var li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.style.setProperty('--c',cols[i]);b.setAttribute('data-i',i);
-    b.innerHTML='<i></i><span>'+n+'</span>';
-    li.appendChild(b);list.appendChild(li);
-  });
-  var btns=[].slice.call(list.querySelectorAll('button'));
-  function set(i){
-    active=i;draw();
-    btns.forEach(function(b,k){b.classList.toggle('on',k===i);});
-    [].forEach.call(document.querySelectorAll('.case'),function(el,k){el.classList.toggle('hl',k===i);});
-    cap.textContent=i<0?'Survolez un fil pour le lire. Cliquez pour ouvrir le projet.':names[i]+' · cliquez pour ouvrir le projet.';
-  }
-  function go(i){var t=document.getElementById('p'+(i+1));if(!t)return;apply('all','');t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}
-  btns.forEach(function(b,k){
-    b.addEventListener('mouseenter',function(){set(k);});
-    b.addEventListener('focus',function(){set(k);});
-    b.addEventListener('mouseleave',function(){set(-1);});
-    b.addEventListener('blur',function(){set(-1);});
-    b.addEventListener('click',function(){go(k);});
-  });
-  function band(e){var r=cv.getBoundingClientRect();var y=(e.clientY-r.top)/r.height*H;return Math.min(names.length-1,Math.max(0,Math.floor(y/rh/PER)));}
-  cv.addEventListener('mousemove',function(e){var k=band(e);if(k!==active)set(k);});
-  cv.addEventListener('mouseleave',function(){set(-1);});
-  cv.addEventListener('click',function(e){go(band(e));});
-  draw();
-
-  /* Barre de progression et lien de section actif */
-  var bar=document.getElementById('progress');
-  var links=[].slice.call(document.querySelectorAll('.top nav a'));
-  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function onScroll(){
-    var h=document.documentElement;
-    var max=h.scrollHeight-h.clientHeight;
-    bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
-    var cur=-1;
-    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=120)cur=i;});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-  /* Thème */
-  var root=document.documentElement,btn=document.getElementById('theme');
-  function isDark(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;}
-  function label(){var d=isDark();btn.textContent=d?'Mode clair':'Mode sombre';btn.setAttribute('aria-pressed',d?'true':'false');}
-  btn.addEventListener('click',function(){root.setAttribute('data-theme',isDark()?'light':'dark');label();});
-  label();
+  if(reduce){ draw(n-1); return; }
+  setInterval(function(){ k=(k+1)%n; draw(k); }, 110);
+  draw(0);
 })();
 </script>
 </body>
