@@ -3,114 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UniGo — covoiturage étudiant · Awatif Bechir Youssouf</title>
-<meta name="description" content="UniGo, application de covoiturage entre étudiants : cahier des charges, parcours utilisateur en onze étapes, modèle de données. Projet de conception, Master 1 BIDABI.">
+<title>UniGo — prototype jouable · Awatif Bechir Youssouf</title>
+<meta name="description" content="UniGo, covoiturage entre étudiants : prototype interactif des onze étapes du parcours, conception Master 1 BIDABI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FBFAF7;--ink:#1A1714;--muted:#6E665C;--rule:#DDD6CB;--plate:#FFF;--wash:#F3F0E9;
-  --app:#1270A8;--app-soft:#E4F0F8;--ok:#3E7D62;--ok-soft:#E4F0EA;--warn:#B4543A;
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --paper:#EDEBE4; --ink:#15171C; --muted:#6A6A63; --rule:#CFCBBF; --card:#FBFAF6;
+  --accent:#D2422E; --app:#1A6DD4; --app-soft:#E2EDFB; --ok:#2E7D5B; --ok-soft:#E1EFE8;
+  --disp:'Fraunces',Georgia,serif;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#14120F;--ink:#EDE8E0;--muted:#9C9387;--rule:#312B24;--wash:#1C1915;
-        --app:#5FA9D4;--app-soft:#15303E;--ok:#6FB391;--ok-soft:#13291F;--warn:#D4836A;color-scheme:dark;}
+  :root{--paper:#14161A;--ink:#EDEBE4;--muted:#938F86;--rule:#2E3238;--card:#1B1E23;
+    --accent:#E8694F;--app:#5CA0EC;--app-soft:#17304C;--ok:#64B392;--ok-soft:#152D24;color-scheme:dark}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-  font-size:19px;line-height:1.62;font-weight:300;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17.5px;line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-.back{display:inline-block;margin-top:28px;font-family:var(--mono);font-size:12px;
-  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--muted);
-  border-bottom:1px solid var(--rule);padding-bottom:3px}
-.back:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 12px}
-h1{font-size:clamp(36px,6.4vw,70px);line-height:1.02;margin:0;font-weight:300;letter-spacing:-.025em;max-width:16ch}
-h2{font-size:clamp(25px,3.3vw,36px);font-weight:400;letter-spacing:-.015em;margin:0 0 18px;max-width:22ch}
-h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:400;margin:0 0 12px}
-p{max-width:52ch}
-.lede{font-size:clamp(19px,2vw,23px);line-height:1.55;max-width:44ch;margin:26px 0 0}
-.note{color:var(--muted);font-size:17px}
-.head{padding-block:clamp(34px,5vw,60px) clamp(40px,6vw,76px)}
-.meta{margin-top:clamp(26px,3.5vw,40px);padding-top:15px;border-top:1px solid var(--rule);
-  display:flex;flex-wrap:wrap;gap:5px 26px;font-family:var(--mono);font-size:12px;
-  letter-spacing:.03em;color:var(--muted)}
-section{padding-block:clamp(44px,6vw,80px);border-top:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--disp);font-variation-settings:'SOFT' 30,'WONK' 1,'opsz' 110;
+  font-size:clamp(44px,9vw,120px);line-height:.92;margin:0;font-weight:500;letter-spacing:-.03em}
+h2{font-family:var(--disp);font-variation-settings:'SOFT' 24,'WONK' 1,'opsz' 60;
+  font-size:clamp(28px,4.2vw,48px);line-height:1.08;margin:0 0 20px;font-weight:500;letter-spacing:-.02em;max-width:19ch}
+p{max-width:54ch}
+.lede{font-size:clamp(18px,2.1vw,22px);line-height:1.5;max-width:40ch;margin:24px 0 0}
+.note{color:var(--muted);font-size:16px}
+.back{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:3px}
+.back:hover{color:var(--accent);border-bottom-color:var(--accent)}
+header.head{padding-block:clamp(30px,4vw,52px) clamp(34px,5vw,64px)}
+.meta{margin-top:clamp(24px,3vw,38px);padding-top:14px;border-top:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:4px 24px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+section{padding-block:clamp(40px,6vw,76px);border-top:1px solid var(--rule)}
 
-/* --- walkthrough --- */
-.walk{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:30px}
-@media (max-width:880px){.walk{grid-template-columns:1fr}}
-.phone{
-  width:300px;max-width:100%;aspect-ratio:9/18.6;background:var(--plate);
-  border:1px solid var(--rule);border-radius:26px;padding:9px;position:sticky;top:22px;
-  box-shadow:0 18px 44px -30px rgba(0,0,0,.45);
-}
-.screen{height:100%;border-radius:19px;background:var(--paper);overflow:hidden;
-  display:flex;flex-direction:column;font-family:var(--mono)}
-.sbar{display:flex;justify-content:space-between;padding:9px 13px 4px;font-size:9px;color:var(--muted);letter-spacing:.04em}
-.shead{padding:4px 15px 12px;border-bottom:1px solid var(--rule)}
-.shead .n{font-size:8.5px;letter-spacing:.14em;color:var(--app);text-transform:uppercase}
-.shead .t{font-family:var(--serif);font-size:17px;line-height:1.2;margin-top:4px;font-weight:400}
-.sbody{flex:1;padding:14px 15px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
-.card{border:1px solid var(--rule);border-radius:9px;padding:9px 11px;font-size:10px;line-height:1.5;background:var(--plate)}
-.card .k{color:var(--muted);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase}
-.card .v{font-family:var(--serif);font-size:13px;margin-top:2px}
-.btn{border-radius:9px;padding:9px;text-align:center;font-size:10px;letter-spacing:.07em;
-  text-transform:uppercase;background:var(--app);color:#fff;margin-top:auto}
-.btn--ghost{background:transparent;color:var(--app);border:1px solid var(--app);margin-top:0}
-.btn--ok{background:var(--ok)}
-.pill{display:inline-block;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
-  padding:3px 8px;border-radius:99px;background:var(--app-soft);color:var(--app)}
-.pill--ok{background:var(--ok-soft);color:var(--ok)}
-.qr{align-self:center;margin:6px 0}
-.map{flex:1;border:1px solid var(--rule);border-radius:9px;background:var(--wash);position:relative;overflow:hidden;min-height:90px}
-.stars{font-size:19px;letter-spacing:5px;color:var(--app);text-align:center;margin:4px 0}
-.row{display:flex;justify-content:space-between;font-size:10px}
-.row b{font-weight:500}
+/* ===== STAGE : prototype + schema vivant ===== */
+.stage{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(26px,4vw,56px);
+  align-items:start;margin-top:36px}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
 
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{border-top:1px solid var(--rule)}
-.steps li:last-child{border-bottom:1px solid var(--rule)}
-.steps button{
-  all:unset;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:baseline;
-  width:100%;padding:13px 4px;cursor:pointer;
-}
-.steps button:focus-visible{outline:2px solid var(--app);outline-offset:-2px}
-.steps .num{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
-.steps .lab{font-size:19px;line-height:1.3}
-.steps .sub{display:block;font-size:15px;color:var(--muted);margin-top:2px;line-height:1.4}
-.steps li[aria-current="true"] .lab{font-weight:400}
-.steps li[aria-current="true"] .num{color:var(--app)}
-.steps li[aria-current="true"]{background:linear-gradient(90deg,var(--wash),transparent 70%)}
-.walkbar{display:flex;gap:10px;align-items:center;margin-top:18px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
-.walkbar button{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:99px;
-  padding:7px 15px}
-.walkbar button:hover{border-color:var(--ink)}
-.walkbar .count{color:var(--muted);margin-left:auto;text-transform:none;letter-spacing:.04em}
+.device{justify-self:center;width:320px;max-width:100%}
+.phone{width:100%;aspect-ratio:9/18.4;background:var(--ink);border-radius:34px;padding:10px;
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
+.screen{height:100%;border-radius:25px;background:var(--card);overflow:hidden;display:flex;
+  flex-direction:column;position:relative}
+.sbar{display:flex;justify-content:space-between;padding:11px 16px 5px;font-family:var(--mono);
+  font-size:9px;color:var(--muted);letter-spacing:.05em}
+.shead{padding:3px 17px 13px;border-bottom:1px solid var(--rule)}
+.shead .n{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.shead .t{font-family:var(--disp);font-variation-settings:'SOFT' 20,'opsz' 30;font-size:19px;
+  line-height:1.15;margin-top:3px;font-weight:500;letter-spacing:-.01em}
+.sbody{flex:1;padding:15px 17px 17px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.fld{border:1px solid var(--rule);border-radius:10px;padding:9px 11px;background:var(--paper)}
+.fld .k{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fld .v{font-size:13.5px;margin-top:2px}
+.opt{border:1px solid var(--rule);border-radius:12px;padding:11px 13px;cursor:pointer;background:var(--paper);
+  transition:border-color .16s,transform .12s,background .16s}
+.opt:hover{border-color:var(--app);background:var(--app-soft)}
+.opt:active{transform:scale(.985)}
+.opt .v{font-size:14.5px;font-weight:400}
+.opt .s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.tap{margin-top:auto;border-radius:12px;padding:12px;text-align:center;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--app);color:#fff;
+  cursor:pointer;transition:transform .12s,filter .16s;user-select:none}
+.tap:hover{filter:brightness(1.1)} .tap:active{transform:scale(.98)}
+.tap--ok{background:var(--ok)} .tap--ghost{background:transparent;color:var(--muted);border:1px solid var(--rule);margin-top:8px}
+.tap--ghost:hover{color:var(--ink);border-color:var(--ink);filter:none}
+.chip{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;background:var(--app-soft);color:var(--app)}
+.chip--ok{background:var(--ok-soft);color:var(--ok)}
+.line{display:flex;justify-content:space-between;font-size:12px}
+.line b{font-weight:500}
+.mapbox{flex:1;min-height:92px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);overflow:hidden}
+.stars{text-align:center;font-size:26px;letter-spacing:7px;color:var(--rule);cursor:pointer;margin:2px 0}
+.stars span{transition:color .14s}
+.stars span.on{color:var(--accent)}
+.hint{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin-top:16px}
+.hint b{color:var(--accent);font-weight:500}
+.ctrls{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.ctrls button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;color:var(--muted)}
+.ctrls button:hover{border-color:var(--ink);color:var(--ink)}
+.ctrls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* figures */
-figure{margin:0}
-.fig{background:var(--plate);border:1px solid var(--rule);padding:10px;display:block;line-height:0}
-.fig img{width:100%;height:auto;display:block}
-figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:9px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px)}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,4vw,48px)}
-.cols p{font-size:17.5px;max-width:36ch}
-footer{border-top:1px solid var(--rule);padding-block:clamp(40px,6vw,76px) clamp(56px,8vw,100px);
-  font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:8px 26px}
-footer a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
-footer a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+/* flow vivant */
+.flow{position:relative}
+.flow h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;margin:0 0 18px}
+.fl{list-style:none;margin:0;padding:0;position:relative}
+.fl::before{content:'';position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--rule)}
+.fl .fill{position:absolute;left:11px;top:12px;width:1px;background:var(--accent);height:0;
+  transition:height .45s cubic-bezier(.4,0,.2,1)}
+.fl li{position:relative;padding:0 0 0 38px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.fl li .dot{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:13px;height:13px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--rule);transition:all .3s}
+.fl li .lab{font-size:15.5px;color:var(--muted);transition:color .3s,font-weight .3s}
+.fl li .sub{font-size:13px;color:var(--muted);opacity:0;max-height:0;overflow:hidden;
+  transition:opacity .35s,max-height .35s;line-height:1.4}
+.fl li.done .dot{background:var(--accent);border-color:var(--accent);opacity:.45}
+.fl li.done .lab{color:var(--muted)}
+.fl li.now .dot{background:var(--accent);border-color:var(--accent);width:17px;height:17px;left:3px;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 16%,transparent)}
+.fl li.now .lab{color:var(--ink);font-weight:500}
+.fl li.now .sub{opacity:1;max-height:70px;margin-top:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* livrables */
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(16px,2.5vw,26px);margin-top:30px}
+figure{margin:0}
+.fig{display:block;background:var(--card);border:1px solid var(--rule);padding:9px;line-height:0;
+  transition:transform .25s,box-shadow .25s}
+.fig:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(0,0,0,.5)}
+.fig img{width:100%;height:auto;display:block}
+figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:clamp(22px,3.5vw,44px);margin-top:26px}
+.cols h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 10px}
+.cols p{font-size:16.5px;max-width:34ch}
+footer{border-top:1px solid var(--rule);padding-block:clamp(34px,5vw,66px) clamp(50px,7vw,92px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:8px 26px;text-transform:uppercase}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+footer a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -118,99 +138,63 @@ footer a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 <div class="wrap"><a class="back" href="../index.html">← Awatif Bechir Youssouf</a></div>
 
 <header class="wrap head">
-  <p class="eyebrow">Conception · Master 1 BIDABI · 2026</p>
+  <p class="kick">Conception · Master 1 BIDABI · 2026</p>
   <h1>UniGo</h1>
-  <p class="lede">Une application de covoiturage réservée aux étudiants d'un même campus, spécifiée de bout en bout : qui s'en sert, dans quel ordre, et ce que la base doit retenir.</p>
-  <p class="note" style="margin-top:22px;max-width:46ch">Le projet s'est arrêté à la conception. Rien de ce qui suit n'a tourné en production — ce sont nos spécifications, rendues lisibles.</p>
+  <p class="lede">Un covoiturage réservé aux étudiants d'un même campus. Onze étapes, de l'ENT jusqu'à l'évaluation. Essayez-les.</p>
   <div class="meta">
-    <span>Équipe de quatre</span>
-    <span>Cahier des charges · dossier fonctionnel</span>
-    <span>Mon rôle : parcours, navigation, modèle de données</span>
+    <span>Équipe de quatre</span><span>Mon rôle : parcours, navigation, données</span>
     <a href="https://github.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception" style="text-decoration:none;border-bottom:1px solid var(--rule)">Dépôt</a>
   </div>
 </header>
 
 <main>
-
 <section class="wrap">
-  <h2>Les onze étapes, écran par écran</h2>
-  <p>Du moment où l'étudiant ouvre l'application jusqu'à l'évaluation qui clôt le trajet. Les écrans sont des maquettes construites d'après le cahier des charges : ils montrent ce que nous avions spécifié.</p>
+  <h2>Le prototype, dans vos mains</h2>
+  <p class="note">Appuyez sur les éléments de l'écran : chaque geste avance le parcours, et le schéma à droite suit. Ce sont nos maquettes, rendues manipulables — l'application n'a jamais été développée.</p>
 
-  <div class="walk">
-    <div class="phone">
-      <div class="screen" id="screen" aria-live="polite">
-        <div class="sbar"><span>9:41</span><span>UniGo</span></div>
-        <div class="shead"><div class="n" id="sn">Étape 1</div><div class="t" id="st">—</div></div>
-        <div class="sbody" id="sb"></div>
+  <div class="stage">
+    <div class="device">
+      <div class="phone">
+        <div class="screen">
+          <div class="sbar"><span id="clk">9:41</span><span>UniGo</span></div>
+          <div class="shead"><div class="n" id="sn">Étape 1 sur 11</div><div class="t" id="st">—</div></div>
+          <div class="sbody" id="sb"></div>
+        </div>
+      </div>
+      <p class="hint" id="hint"><b>↑</b> Appuyez sur l'écran</p>
+      <div class="ctrls">
+        <button type="button" id="back">Retour</button>
+        <button type="button" id="reset">Recommencer</button>
+        <button type="button" id="snd">Son : off</button>
       </div>
     </div>
 
-    <div>
-      <ol class="steps" id="steps"></ol>
-      <div class="walkbar">
-        <button id="prev" type="button">← Préc.</button>
-        <button id="next" type="button">Suiv. →</button>
-        <button id="play" type="button">Lecture</button>
-        <span class="count" id="count">1 / 11</span>
-      </div>
+    <div class="flow">
+      <h3>Le parcours, en direct</h3>
+      <ol class="fl" id="fl"><span class="fill" id="fill"></span></ol>
     </div>
   </div>
 </section>
 
 <section class="wrap">
-  <h2>Les schémas du dossier</h2>
-  <p>Ce que nous avons effectivement rendu : le parcours complet, l'arborescence de navigation, les deux workflows et le modèle relationnel.</p>
-  <div class="two" style="margin-top:30px">
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/02_parcours_utilisateur.png" alt="Parcours utilisateur UniGo en onze étapes" loading="lazy"></span>
-      <figcaption>fig. 1 — parcours utilisateur, passager et conducteur</figcaption>
-    </figure>
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/03_diagramme_navigation.png" alt="Diagramme de navigation de l'application UniGo" loading="lazy"></span>
-      <figcaption>fig. 2 — arborescence de navigation</figcaption>
-    </figure>
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/04_workflow_passager.png" alt="Workflow du passager" loading="lazy"></span>
-      <figcaption>fig. 3 — workflow passager, avec les cas de refus</figcaption>
-    </figure>
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/05_workflow_conducteur.png" alt="Workflow du conducteur" loading="lazy"></span>
-      <figcaption>fig. 4 — workflow conducteur</figcaption>
-    </figure>
+  <h2>Les livrables</h2>
+  <p class="note">Ce que l'équipe a rendu : navigation, les deux workflows avec leurs cas de refus, et le modèle relationnel.</p>
+  <div class="docs">
+    <figure><span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/03_diagramme_navigation.png" alt="Diagramme de navigation" loading="lazy"></span><figcaption>Navigation</figcaption></figure>
+    <figure><span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/04_workflow_passager.png" alt="Workflow passager" loading="lazy"></span><figcaption>Workflow passager</figcaption></figure>
+    <figure><span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/05_workflow_conducteur.png" alt="Workflow conducteur" loading="lazy"></span><figcaption>Workflow conducteur</figcaption></figure>
+    <figure><span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/06_modele_donnees_relations.png" alt="Modèle de données" loading="lazy"></span><figcaption>Modèle de données</figcaption></figure>
   </div>
 </section>
 
 <section class="wrap">
-  <h2>Ce que la base doit retenir</h2>
-  <p>Quatre entités : utilisateurs, trajets, réservations, évaluations. Un utilisateur est tantôt conducteur, tantôt passager — c'est la relation qui a demandé le plus de discussion, parce qu'elle décide de tout le reste.</p>
-  <figure style="margin-top:30px">
-    <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/06_modele_donnees_relations.png" alt="Modèle de données UniGo et relations entre entités" loading="lazy"></span>
-    <figcaption>fig. 5 — modèle relationnel, clés primaires et étrangères</figcaption>
-  </figure>
-</section>
-
-<section class="wrap">
-  <h2>Ce qui restait à faire</h2>
-  <div class="cols" style="margin-top:26px">
-    <div>
-      <h3>Rendu</h3>
-      <p>Cahier des charges, dossier fonctionnel, parcours, navigation, les deux workflows et le modèle de données.</p>
-    </div>
-    <div>
-      <h3>Spécifié, jamais codé</h3>
-      <p>L'authentification par l'ENT, la génération et la lecture du QR code, la géolocalisation du trajet et le déclenchement du paiement à la clôture.</p>
-    </div>
-    <div>
-      <h3>Resté ouvert</h3>
-      <p>Que se passe-t-il si le passager ne se présente pas, et qui porte le coût du trajet dans ce cas. Nous avions posé la question sans la trancher.</p>
-    </div>
-    <div>
-      <h3>Ce que j'en garde</h3>
-      <p>Spécifier onze étapes est plus long que d'en coder trois. Chaque étape ajoute un cas de refus, et c'est ce qui fait grossir le dossier.</p>
-    </div>
+  <h2>Ce qui restait ouvert</h2>
+  <div class="cols">
+    <div><h3>Spécifié, jamais codé</h3><p>L'authentification ENT, le QR code, la géolocalisation et le déclenchement du paiement à la clôture.</p></div>
+    <div><h3>Non tranché</h3><p>Le passager qui ne se présente pas : qui porte le coût du trajet. Nous avions posé la question sans y répondre.</p></div>
+    <div><h3>Ce que j'en garde</h3><p>Spécifier onze étapes prend plus de temps qu'en coder trois. Chaque étape ajoute un cas de refus, et c'est là que le dossier grossit.</p></div>
   </div>
 </section>
-
 </main>
 
 <footer class="wrap">
@@ -220,109 +204,168 @@ footer a:hover{color:var(--ink);border-bottom-color:var(--ink)}
 </footer>
 
 <script>
-var STEPS=[
- {t:"Connexion via l'ENT",s:"L'étudiant entre par son compte universitaire. Pas d'inscription séparée : l'appartenance au campus est déjà prouvée.",
-  b:'<div class="card"><div class="k">Identifiant ENT</div><div class="v">abechir@univ-spn.fr</div></div>'+
-    '<div class="card"><div class="k">Mot de passe</div><div class="v">••••••••••</div></div>'+
-    '<div class="card" style="background:var(--app-soft);border-color:transparent;font-size:9.5px;color:var(--app)">Seuls les comptes du campus sont acceptés.</div>'+
-    '<div class="btn">Se connecter</div>'},
- {t:"Choix du rôle",s:"Même compte, deux usages. Le choix n'est pas définitif : on peut proposer un trajet le matin et en chercher un le soir.",
-  b:'<div class="card"><div class="k">Je suis</div><div class="v">Passager</div><div style="font-size:9.5px;color:var(--muted);margin-top:3px">Chercher un trajet vers le campus</div></div>'+
-    '<div class="card"><div class="k">Je suis</div><div class="v">Conducteur</div><div style="font-size:9.5px;color:var(--muted);margin-top:3px">Proposer des places dans ma voiture</div></div>'+
-    '<div class="btn">Continuer</div>'},
- {t:"Recherche d'un trajet",s:"Côté passager. Côté conducteur, le même écran sert à publier : départ, arrivée, horaire, places et prix.",
-  b:'<div class="card"><div class="k">Départ</div><div class="v">Saint-Denis</div></div>'+
-    '<div class="card"><div class="k">Arrivée</div><div class="v">Campus de Villetaneuse</div></div>'+
-    '<div class="card"><div class="k">Aujourd\'hui</div><div class="v">7 h 45</div></div>'+
-    '<div class="btn">Rechercher</div>'},
- {t:"Demande de réservation",s:"Le passager choisit un trajet et envoie sa demande. Rien n'est débité à ce stade.",
-  b:'<div class="card"><div class="row"><b>Yasmine K.</b><span class="pill">2 places</span></div>'+
-    '<div style="font-size:9.5px;color:var(--muted);margin-top:4px">Saint-Denis → Villetaneuse · 7 h 45</div>'+
-    '<div class="v" style="margin-top:6px">1,50 €</div></div>'+
-    '<div class="card" style="font-size:9.5px;color:var(--muted)">Votre demande sera envoyée au conducteur. Aucun paiement maintenant.</div>'+
-    '<div class="btn">Envoyer la demande</div>'},
- {t:"Acceptation ou refus",s:"Le conducteur garde la main. C'est la seule étape où le trajet peut s'arrêter sans conséquence pour l'un ou l'autre.",
-  b:'<div class="card"><div class="k">Demande reçue</div><div class="v">Awatif B.</div>'+
-    '<div style="font-size:9.5px;color:var(--muted);margin-top:4px">Licence 3 · 4,8 ★ sur 12 trajets</div></div>'+
-    '<div class="btn btn--ok">Accepter</div>'+
-    '<div class="btn btn--ghost" style="margin-top:8px">Refuser</div>'},
- {t:"Génération du QR code",s:"La réservation confirmée produit un code unique, côté passager. Il ne vaut que pour ce trajet et cette date.",
-  b:'<div class="qr"><svg width="112" height="112" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code de réservation"><rect width="29" height="29" fill="#fff"/><g fill="#1A1714" id="qrg"></g></svg></div>'+
-    '<div class="card" style="text-align:center"><div class="k">Réservation</div><div class="v">UG-4812-VLT</div></div>'+
-    '<div class="card" style="font-size:9.5px;color:var(--muted);text-align:center">À présenter au conducteur à la montée.</div>'},
- {t:"Scan à la montée",s:"Le conducteur scanne. C'est ce geste, et pas la réservation, qui prouve que le passager est bien monté.",
-  b:'<div class="map" style="display:flex;align-items:center;justify-content:center">'+
-    '<div style="width:96px;height:96px;border:2px solid var(--app);border-radius:12px"></div></div>'+
-    '<div class="card" style="background:var(--ok-soft);border-color:transparent;text-align:center">'+
-    '<span class="pill pill--ok">Passager confirmé</span><div class="v" style="margin-top:5px">Awatif B.</div></div>'},
- {t:"Démarrage du trajet",s:"La géolocalisation s'active au départ et s'arrête à la clôture. Elle ne sert qu'à ça.",
-  b:'<div class="map"><svg viewBox="0 0 240 150" style="width:100%;height:100%" role="img" aria-label="Trajet en cours">'+
-    '<path d="M20 125 C 70 110, 80 60, 130 48 S 205 30, 220 25" fill="none" stroke="var(--app)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>'+
-    '<circle cx="20" cy="125" r="5" fill="var(--muted)"/><circle cx="220" cy="25" r="5" fill="var(--app)"/>'+
-    '<circle cx="96" cy="76" r="6" fill="var(--app)"><animate attributeName="r" values="6;8;6" dur="2s" repeatCount="indefinite"/></circle></svg></div>'+
-    '<div class="card"><div class="row"><span>Arrivée estimée</span><b>8 h 06</b></div>'+
-    '<div class="row" style="margin-top:4px;color:var(--muted)"><span>Distance restante</span><b>4,2 km</b></div></div>'},
- {t:"Fin du trajet",s:"Le conducteur clôture. Cette action déclenche tout ce qui suit — c'est le point de non-retour du parcours.",
-  b:'<div class="card" style="text-align:center"><div class="k">Trajet terminé</div>'+
-    '<div class="v" style="margin-top:3px">Saint-Denis → Villetaneuse</div>'+
-    '<div style="font-size:9.5px;color:var(--muted);margin-top:4px">21 min · 6,8 km</div></div>'+
-    '<div class="btn btn--ok">Clôturer le trajet</div>'},
- {t:"Paiement automatique",s:"Déclenché par la clôture, pas par un bouton du passager. C'est le choix qui évite les trajets impayés.",
-  b:'<div class="card"><div class="row"><span>Trajet</span><b>1,50 €</b></div>'+
-    '<div class="row" style="margin-top:4px"><span>Frais de service</span><b>0,10 €</b></div>'+
-    '<div class="row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);font-size:11px"><span>Total</span><b>1,60 €</b></div></div>'+
-    '<div class="card" style="background:var(--ok-soft);border-color:transparent;text-align:center">'+
-    '<span class="pill pill--ok">Paiement effectué</span></div>'},
- {t:"Évaluation mutuelle",s:"Les deux s'évaluent. C'est ce qui alimente la note affichée à l'étape 5, et donc ce qui rend l'acceptation possible la fois suivante.",
-  b:'<div class="card" style="text-align:center"><div class="k">Votre conductrice</div><div class="v">Yasmine K.</div>'+
-    '<div class="stars">★★★★★</div></div>'+
-    '<div class="card" style="font-size:9.5px;color:var(--muted)">Un commentaire (facultatif)</div>'+
-    '<div class="btn">Envoyer l\'évaluation</div>'}
+var S=[
+{t:"Connexion via l'ENT",f:"L'étudiant entre par son compte universitaire. Pas d'inscription séparée.",
+ h:"Appuyez sur « Se connecter »",
+ b:'<div class="fld"><div class="k">Identifiant ENT</div><div class="v">abechir@univ-spn.fr</div></div>'
+  +'<div class="fld"><div class="k">Mot de passe</div><div class="v">••••••••••</div></div>'
+  +'<div class="fld" style="border-color:transparent;background:var(--app-soft)"><div class="v" style="font-size:11.5px;color:var(--app)">Seuls les comptes du campus sont acceptés.</div></div>'
+  +'<div class="tap" data-go="1">Se connecter</div>'},
+{t:"Choisir son rôle",f:"Même compte, deux usages. Le choix n'est pas définitif.",
+ h:"Choisissez passager ou conducteur",
+ b:'<div class="opt" data-go="2"><div class="v">Passager</div><div class="s">Chercher un trajet vers le campus</div></div>'
+  +'<div class="opt" data-go="2" data-role="conducteur"><div class="v">Conducteur</div><div class="s">Proposer des places dans ma voiture</div></div>'},
+{t:"Chercher un trajet",f:"Départ, arrivée, horaire. Côté conducteur, le même écran sert à publier.",
+ h:"Appuyez sur « Rechercher »",
+ b:'<div class="fld"><div class="k">Départ</div><div class="v">Saint-Denis</div></div>'
+  +'<div class="fld"><div class="k">Arrivée</div><div class="v">Campus de Villetaneuse</div></div>'
+  +'<div class="fld"><div class="k">Aujourd\'hui</div><div class="v">7 h 45</div></div>'
+  +'<div class="tap" data-go="3">Rechercher</div>'},
+{t:"Demander une place",f:"Le passager choisit un trajet. Rien n'est débité à ce stade.",
+ h:"Choisissez un trajet",
+ b:'<div class="opt" data-go="4"><div class="line"><b>Yasmine K.</b><span class="chip">2 places</span></div>'
+  +'<div class="s">Saint-Denis → Villetaneuse · 7 h 45 · 1,50 €</div></div>'
+  +'<div class="opt" data-go="4"><div class="line"><b>Malik T.</b><span class="chip">1 place</span></div>'
+  +'<div class="s">Saint-Denis → Villetaneuse · 8 h 10 · 1,80 €</div></div>'
+  +'<div class="fld" style="border:none;background:none"><div class="v" style="font-size:11.5px;color:var(--muted)">Aucun paiement maintenant.</div></div>'},
+{t:"Acceptation ou refus",f:"Le conducteur garde la main. Seule étape où le trajet s'arrête sans conséquence.",
+ h:"Vous êtes la conductrice : acceptez ou refusez",
+ b:'<div class="fld"><div class="k">Demande reçue</div><div class="v">Awatif B.</div>'
+  +'<div class="s" style="font-size:11.5px;color:var(--muted);margin-top:3px">Licence 3 · 4,8 ★ sur 12 trajets</div></div>'
+  +'<div class="tap tap--ok" data-go="5">Accepter</div>'
+  +'<div class="tap tap--ghost" data-refus="1">Refuser</div>'},
+{t:"Le QR code",f:"La réservation confirmée produit un code unique, valable pour ce trajet et cette date.",
+ h:"Appuyez sur le code pour continuer",
+ b:'<div style="align-self:center;margin:4px 0;cursor:pointer" data-go="6"><svg width="118" height="118" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code de réservation"><rect width="29" height="29" fill="#fff"/><g fill="#15171C" id="qrg"></g></svg></div>'
+  +'<div class="fld" style="text-align:center"><div class="k">Réservation</div><div class="v">UG-4812-VLT</div></div>'
+  +'<div class="fld" style="border:none;background:none;text-align:center"><div class="v" style="font-size:11.5px;color:var(--muted)">À présenter au conducteur à la montée.</div></div>'},
+{t:"Scan à la montée",f:"C'est ce geste, et non la réservation, qui prouve que le passager est monté.",
+ h:"Appuyez dans le cadre pour scanner",
+ b:'<div class="mapbox" style="display:flex;align-items:center;justify-content:center;cursor:pointer" data-go="7">'
+  +'<svg viewBox="0 0 120 120" style="width:84px;height:84px"><rect x="8" y="8" width="104" height="104" rx="12" fill="none" stroke="var(--app)" stroke-width="3"/>'
+  +'<line id="scanline" x1="14" y1="30" x2="106" y2="30" stroke="var(--accent)" stroke-width="2.5"><animate attributeName="y1" values="20;100;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y2" values="20;100;20" dur="2.4s" repeatCount="indefinite"/></line></svg></div>'
+  +'<div class="fld" style="text-align:center"><div class="v" style="font-size:11.5px;color:var(--muted)">Le conducteur scanne le code du passager.</div></div>'},
+{t:"Trajet en cours",f:"La géolocalisation s'active au départ et s'arrête à la clôture. Elle ne sert qu'à ça.",
+ h:"Suivez le trajet, puis continuez",
+ b:'<div class="mapbox"><svg viewBox="0 0 240 150" style="width:100%;height:100%" role="img" aria-label="Trajet en cours">'
+  +'<path d="M18 128 C 68 112, 78 60, 128 48 S 206 28, 222 22" fill="none" stroke="var(--rule)" stroke-width="7" stroke-linecap="round"/>'
+  +'<path id="prog" d="M18 128 C 68 112, 78 60, 128 48 S 206 28, 222 22" fill="none" stroke="var(--app)" stroke-width="3" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="300"><animate attributeName="stroke-dashoffset" from="300" to="60" dur="4s" fill="freeze"/></path>'
+  +'<circle cx="18" cy="128" r="5" fill="var(--muted)"/><circle cx="222" cy="22" r="5" fill="var(--accent)"/>'
+  +'<circle r="6" fill="var(--app)"><animateMotion dur="4s" fill="freeze" path="M18 128 C 68 112, 78 60, 128 48 S 206 28, 222 22"/></circle></svg></div>'
+  +'<div class="fld"><div class="line"><span>Arrivée estimée</span><b>8 h 06</b></div>'
+  +'<div class="line" style="margin-top:3px;color:var(--muted)"><span>Distance restante</span><b>4,2 km</b></div></div>'
+  +'<div class="tap" data-go="8">Continuer</div>'},
+{t:"Clôturer le trajet",f:"Cette action déclenche tout ce qui suit. C'est le point de non-retour.",
+ h:"Clôturez pour déclencher le paiement",
+ b:'<div class="fld" style="text-align:center"><div class="k">Trajet terminé</div>'
+  +'<div class="v" style="margin-top:2px">Saint-Denis → Villetaneuse</div>'
+  +'<div class="s" style="font-size:11.5px;color:var(--muted);margin-top:3px">21 min · 6,8 km</div></div>'
+  +'<div class="tap tap--ok" data-go="9">Clôturer le trajet</div>'},
+{t:"Paiement automatique",f:"Déclenché par la clôture, pas par un bouton du passager. C'est ce qui évite les trajets impayés.",
+ h:"Appuyez pour voir l'évaluation",
+ b:'<div class="fld"><div class="line"><span>Trajet</span><b>1,50 €</b></div>'
+  +'<div class="line" style="margin-top:3px"><span>Frais de service</span><b>0,10 €</b></div>'
+  +'<div class="line" style="margin-top:7px;padding-top:7px;border-top:1px solid var(--rule);font-size:13.5px"><span>Total</span><b>1,60 €</b></div></div>'
+  +'<div class="fld" style="border-color:transparent;background:var(--ok-soft);text-align:center"><span class="chip chip--ok">Paiement effectué</span></div>'
+  +'<div class="tap" data-go="10">Continuer</div>'},
+{t:"Évaluation mutuelle",f:"Elle alimente la note affichée à l'étape 5. C'est ce qui rend l'acceptation possible la fois suivante.",
+ h:"Donnez une note, puis envoyez",
+ b:'<div class="fld" style="text-align:center"><div class="k">Votre conductrice</div><div class="v">Yasmine K.</div>'
+  +'<div class="stars" id="stars"><span data-s="1">★</span><span data-s="2">★</span><span data-s="3">★</span><span data-s="4">★</span><span data-s="5">★</span></div></div>'
+  +'<div class="fld" style="background:none"><div class="v" style="font-size:11.5px;color:var(--muted)">Un commentaire (facultatif)</div></div>'
+  +'<div class="tap" data-fin="1">Envoyer l\'évaluation</div>'}
 ];
 
 var sn=document.getElementById('sn'),st=document.getElementById('st'),sb=document.getElementById('sb'),
-    ol=document.getElementById('steps'),count=document.getElementById('count'),cur=0,timer=null;
+    fl=document.getElementById('fl'),fill=document.getElementById('fill'),hint=document.getElementById('hint'),
+    cur=0,sound=false,actx=null;
 
-STEPS.forEach(function(x,i){
+S.forEach(function(x,i){
   var li=document.createElement('li');
-  li.innerHTML='<button type="button"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
-    '<span class="lab">'+x.t+'<span class="sub">'+x.s+'</span></span></button>';
-  li.querySelector('button').addEventListener('click',function(){ stop(); show(i); });
-  ol.appendChild(li);
+  li.innerHTML='<span class="dot"></span><span class="lab">'+(i+1)+'. '+x.t+'</span><span class="sub">'+x.f+'</span>';
+  fl.appendChild(li);
 });
+var items=Array.prototype.slice.call(fl.querySelectorAll('li'));
 
+function beep(freq,dur){
+  if(!sound) return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type='sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(.0001,actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.08,actx.currentTime+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);
+    o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur+.02);
+  }catch(e){}
+}
 function qr(){
   var g=document.getElementById('qrg'); if(!g) return;
-  var seed=91, r=function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
-  var out='';
-  for(var y=0;y<29;y++) for(var x=0;x<29;x++){
+  var s=91,r=function(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff;},o='';
+  for(var y=0;y<29;y++)for(var x=0;x<29;x++){
     var fin=(x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);
-    var on = fin ? ((x%7===0||x%7===6||y%7===0||y%7===6)||(x%7>=2&&x%7<=4&&y%7>=2&&y%7<=4)) : r()>.52;
-    if(on&&x<29&&y<29) out+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+    var on=fin?((x%7===0||x%7===6||y%7===0||y%7===6)||(x%7>=2&&x%7<=4&&y%7>=2&&y%7<=4)):r()>.52;
+    if(on)o+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
   }
-  g.innerHTML=out;
+  g.innerHTML=o;
 }
-function show(i){
-  cur=(i+STEPS.length)%STEPS.length;
-  var x=STEPS[cur];
-  sn.textContent='Étape '+(cur+1);
+function show(i,quiet){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  var x=S[cur];
+  sn.textContent='Étape '+(cur+1)+' sur '+S.length;
   st.textContent=x.t;
   sb.innerHTML=x.b;
-  count.textContent=(cur+1)+' / '+STEPS.length;
-  Array.prototype.forEach.call(ol.children,function(li,k){
-    if(k===cur) li.setAttribute('aria-current','true'); else li.removeAttribute('aria-current');
+  hint.innerHTML='<b>↑</b> '+x.h;
+  items.forEach(function(li,k){
+    li.className = k<cur?'done':(k===cur?'now':'');
   });
+  var a=items[cur];
+  fill.style.height=(a.offsetTop+a.offsetHeight/2-12)+'px';
   if(cur===5) qr();
+  if(!quiet) beep(cur===S.length-1?880:620,.07);
 }
-function stop(){ if(timer){ clearInterval(timer); timer=null; document.getElementById('play').textContent='Lecture'; } }
-document.getElementById('prev').addEventListener('click',function(){ stop(); show(cur-1); });
-document.getElementById('next').addEventListener('click',function(){ stop(); show(cur+1); });
-document.getElementById('play').addEventListener('click',function(){
-  if(timer){ stop(); return; }
-  this.textContent='Pause';
-  timer=setInterval(function(){ show(cur+1); },2600);
+sb.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){ show(parseInt(g.getAttribute('data-go'),10)); return; }
+  if(e.target.closest('[data-refus]')){
+    beep(240,.12);
+    sb.innerHTML='<div class="fld" style="text-align:center;border-color:transparent;background:var(--paper)">'
+      +'<div class="k">Demande refusée</div><div class="v" style="margin-top:4px">Le passager est prévenu, rien n\'est débité.</div></div>'
+      +'<div class="tap tap--ghost" data-go="4" style="margin-top:auto">Revenir à la demande</div>';
+    hint.innerHTML='<b>↑</b> Le refus est une fin de parcours prévue';
+    return;
+  }
+  var s=e.target.closest('[data-s]');
+  if(s){
+    var n=parseInt(s.getAttribute('data-s'),10);
+    document.querySelectorAll('#stars span').forEach(function(el,k){ el.classList.toggle('on',k<n); });
+    beep(520+n*70,.05); return;
+  }
+  if(e.target.closest('[data-fin]')){
+    beep(980,.1);
+    sb.innerHTML='<div class="fld" style="text-align:center;border-color:transparent;background:var(--ok-soft);margin:auto 0">'
+      +'<span class="chip chip--ok">Parcours terminé</span>'
+      +'<div class="v" style="margin-top:7px">Les onze étapes, de l\'ENT à l\'évaluation.</div></div>'
+      +'<div class="tap tap--ghost" id="again" style="margin-top:auto">Recommencer</div>';
+    hint.innerHTML='<b>✓</b> Vous avez parcouru toute l\'application';
+    items.forEach(function(li){ li.className='done'; });
+    var last=items[items.length-1];
+    fill.style.height=(last.offsetTop+last.offsetHeight/2-12)+'px';
+    document.getElementById('again').addEventListener('click',function(){ show(0); });
+  }
 });
-show(0);
+items.forEach(function(li,k){ li.style.cursor='pointer'; li.addEventListener('click',function(){ show(k); }); });
+document.getElementById('back').addEventListener('click',function(){ show(cur-1); });
+document.getElementById('reset').addEventListener('click',function(){ show(0); });
+document.getElementById('snd').addEventListener('click',function(){
+  sound=!sound; this.textContent='Son : '+(sound?'on':'off'); if(sound) beep(700,.05);
+});
+(function tick(){
+  var d=new Date();
+  document.getElementById('clk').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+  setTimeout(tick,20000);
+})();
+show(0,true);
 </script>
 </body>
 </html>
