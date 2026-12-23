@@ -4,275 +4,267 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awatif Bechir Youssouf — données, économétrie, décision</title>
-<meta name="description" content="Awatif Bechir Youssouf, Master 2 Big Data & Business Intelligence à l'Université Sorbonne Paris Nord. Travaux d'économétrie, de business intelligence et de traitement de données en temps réel.">
+<meta name="description" content="Awatif Bechir Youssouf, Master 2 Big Data & Business Intelligence, Université Sorbonne Paris Nord. Économétrie, business intelligence, traitement de données en temps réel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FBFAF7; --ink:#1A1714; --muted:#6E665C; --rule:#DDD6CB;
-  --plate:#FFFFFF; --wash:#F3F0E9;
-  --serif:'Newsreader',Georgia,'Times New Roman',serif;
-  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --paper:#EDEBE4;--ink:#15171C;--muted:#6A6A63;--rule:#CFCBBF;--card:#FBFAF6;
+  --accent:#D2422E;--app:#1A6DD4;--ok:#2E7D5B;
+  --disp:'Fraunces',Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#14120F; --ink:#EDE8E0; --muted:#9C9387; --rule:#312B24; --wash:#1C1915; color-scheme:dark;}
+  :root{--paper:#14161A;--ink:#EDEBE4;--muted:#938F86;--rule:#2E3238;--card:#1B1E23;
+    --accent:#E8694F;--app:#5CA0EC;--ok:#64B392;color-scheme:dark}
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:var(--serif); font-size:19px; line-height:1.62;
-  font-weight:300; -webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17.5px;line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);margin:0 0 13px}
+h1{font-family:var(--disp);font-variation-settings:'SOFT' 34,'WONK' 1,'opsz' 130;
+  font-size:clamp(46px,10vw,136px);line-height:.9;margin:0;font-weight:500;letter-spacing:-.035em}
+h2{font-family:var(--disp);font-variation-settings:'SOFT' 24,'WONK' 1,'opsz' 64;
+  font-size:clamp(28px,4.4vw,52px);line-height:1.06;margin:0 0 18px;font-weight:500;letter-spacing:-.022em;max-width:17ch}
+h2 a{text-decoration:none;background-image:linear-gradient(var(--rule),var(--rule));background-size:100% 1px;
+  background-repeat:no-repeat;background-position:0 93%;transition:background-size .3s}
+h2 a:hover{background-image:linear-gradient(var(--accent),var(--accent))}
+p{max-width:52ch;margin:0 0 14px}
+.note{color:var(--muted);font-size:16.5px}
 
-/* ---------- masthead ---------- */
-.mast{padding-block:clamp(56px,9vw,120px) clamp(36px,5vw,64px)}
-.mast h1{
-  font-size:clamp(42px,8.2vw,96px); line-height:.95; margin:0;
-  font-weight:300; letter-spacing:-.025em;
-}
-.mast h1 em{font-style:italic}
-.standfirst{
-  margin:clamp(22px,3vw,34px) 0 0; max-width:40ch;
-  font-size:clamp(19px,2vw,23px); line-height:1.55; color:var(--ink);
-}
-.mast-meta{
-  margin-top:clamp(24px,3vw,36px); padding-top:16px; border-top:1px solid var(--rule);
-  display:flex; flex-wrap:wrap; gap:6px 26px;
-  font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; color:var(--muted);
-}
-.mast-meta a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
-.mast-meta a:hover{border-bottom-color:var(--ink);color:var(--ink)}
+/* hero */
+.hero{min-height:88vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(26px,4vw,60px);align-items:center;padding-block:clamp(40px,7vw,90px)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;min-height:0}}
+.standfirst{font-size:clamp(19px,2.2vw,25px);line-height:1.42;max-width:23ch;margin:clamp(22px,3vw,34px) 0 0;color:var(--ink)}
+.hero-meta{margin-top:clamp(26px,3.4vw,40px);padding-top:15px;border-top:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:5px 24px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--muted);text-transform:uppercase}
+.hero-meta a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
+.hero-meta a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.swarm{width:100%}
+.swarm svg{width:100%;height:auto;display:block}
+.swarm-cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--muted);
+  margin-top:12px;text-transform:uppercase;line-height:1.6}
+.swarm-cap b{color:var(--accent);font-weight:500}
 
-/* ---------- plates ---------- */
-.plate{
-  padding:clamp(48px,7vw,96px) 0; border-top:1px solid var(--rule);
-  display:grid; gap:clamp(24px,4vw,56px); align-items:start;
-}
-.plate--figleft{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.plate--figright{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
-.plate--figright .pbody{order:-1}
-.plate--wide{grid-template-columns:1fr}
-@media (max-width:860px){
-  .plate--figleft,.plate--figright{grid-template-columns:1fr}
-  .plate--figright .pbody{order:0}
-}
-.eyebrow{
-  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--muted); margin:0 0 12px;
-}
-.plate h2{
-  font-size:clamp(27px,3.6vw,40px); line-height:1.14; margin:0 0 16px;
-  font-weight:400; letter-spacing:-.015em;
-}
-.plate h2 a{text-decoration:none;background-image:linear-gradient(var(--rule),var(--rule));
-  background-size:100% 1px;background-repeat:no-repeat;background-position:0 94%;
-  transition:background-size .25s ease}
-.plate h2 a:hover{background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px}
-.plate p{margin:0 0 15px;max-width:48ch}
-.note{color:var(--muted);font-size:17px}
-.enter{
-  display:inline-block;margin-top:10px;font-family:var(--mono);font-size:12.5px;
-  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;
-  border-bottom:1px solid var(--ink);padding-bottom:3px;
-}
-.enter:hover{opacity:.6}
-
-/* figures */
-figure{margin:0}
-.fig{
-  background:var(--plate); border:1px solid var(--rule); padding:10px;
-  display:block; line-height:0;
-}
+/* plates */
+.plate{padding-block:clamp(44px,6.5vw,92px);border-top:1px solid var(--rule);
+  display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+.pl--a{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.pl--b{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.pl--b .body{order:2}
+.pl--w{grid-template-columns:1fr}
+@media (max-width:880px){.pl--a,.pl--b{grid-template-columns:1fr}.pl--b .body{order:0}}
+.enter{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px;color:var(--accent)}
+.enter:hover{opacity:.65}
+.live{background:var(--card);border:1px solid var(--rule);padding:16px}
+.live svg{width:100%;height:auto;display:block}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.readout{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);
+  font-size:11px;letter-spacing:.07em;color:var(--muted);margin-top:10px;text-transform:uppercase}
+.readout b{font-weight:500;color:var(--ink);font-size:14px}
+.fig{display:block;background:var(--card);border:1px solid var(--rule);padding:12px;line-height:0}
 .fig img{width:100%;height:auto;display:block}
-figcaption{
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);
-  margin-top:9px;line-height:1.5;
-}
-.figstack{display:grid;gap:14px}
-.figstack--2{grid-template-columns:1fr 1fr}
-@media (max-width:620px){.figstack--2{grid-template-columns:1fr}}
+.bignum{font-family:var(--disp);font-variation-settings:'SOFT' 30,'opsz' 140;
+  font-size:clamp(60px,12vw,150px);line-height:.88;letter-spacing:-.04em;font-weight:400;margin:0}
+.bignum small{display:block;font-family:var(--sans);font-size:clamp(15px,1.7vw,19px);letter-spacing:0;
+  color:var(--muted);margin-top:16px;font-weight:300;max-width:30ch;line-height:1.5}
 
-/* typographic plates */
-.bignum{
-  font-size:clamp(56px,11vw,132px); line-height:.92; letter-spacing:-.035em;
-  font-weight:300; margin:0 0 6px;
-}
-.bignum small{display:block;font-size:clamp(15px,1.6vw,19px);letter-spacing:0;
-  color:var(--muted);margin-top:14px;font-weight:300}
-.codeplate{
-  background:var(--wash);border:1px solid var(--rule);padding:22px 24px;
-  font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto;
-  color:var(--ink);white-space:pre;
-}
-.codeplate .c{color:var(--muted)}
+/* mini phone */
+.mini{width:198px;margin:0 auto;background:var(--ink);border-radius:24px;padding:7px;
+  box-shadow:0 22px 46px -30px rgba(0,0,0,.6)}
+.mini .scr{background:var(--card);border-radius:18px;overflow:hidden;aspect-ratio:9/17.6;
+  display:flex;flex-direction:column;font-family:var(--sans)}
+.mini .mb{display:flex;justify-content:space-between;padding:8px 11px 3px;font-family:var(--mono);font-size:7px;color:var(--muted)}
+.mini .mh{padding:2px 12px 9px;border-bottom:1px solid var(--rule)}
+.mini .mh .k{font-family:var(--mono);font-size:6.5px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
+.mini .mh .t{font-family:var(--disp);font-size:13px;margin-top:2px;font-weight:500;line-height:1.1}
+.mini .mc{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.mini .r{border:1px solid var(--rule);border-radius:7px;padding:6px 8px;font-size:8.5px;line-height:1.3;background:var(--paper)}
+.mini .r .k{font-family:var(--mono);font-size:6px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.mini .r .v{font-size:9.5px;margin-top:1px}
+.mini .btn{margin-top:auto;background:var(--app);color:#fff;border-radius:8px;padding:7px;text-align:center;
+  font-family:var(--mono);font-size:7px;letter-spacing:.11em;text-transform:uppercase}
 
-/* live monitor */
-.monitor{background:var(--plate);border:1px solid var(--rule);padding:16px}
-.monitor svg{width:100%;height:auto;display:block}
-.mrow{display:flex;justify-content:space-between;align-items:baseline;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted);margin-top:10px}
-.mrow b{font-weight:500;color:var(--ink)}
+/* gauge */
+.gauge{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.g{border:1px solid var(--rule);border-radius:10px;padding:11px 13px;background:var(--paper)}
+.g .lab{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.g .val{font-family:var(--disp);font-size:26px;font-weight:500;margin-top:3px;line-height:1}
+.g .bar{height:3px;background:var(--rule);margin-top:8px;position:relative;overflow:hidden}
+.g .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
 
-/* ---------- colophon ---------- */
-.colophon{border-top:1px solid var(--rule);padding-block:clamp(48px,7vw,88px) clamp(60px,8vw,110px)}
-.colophon h2{font-size:clamp(24px,3vw,32px);font-weight:400;margin:0 0 28px;letter-spacing:-.015em}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(24px,4vw,48px)}
-.cols h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:400;margin:0 0 12px}
-.cols p{margin:0 0 11px;font-size:17.5px;max-width:34ch}
-.cols .y{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
-.sign{margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid var(--rule);
-  font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:8px 26px}
+/* colophon */
+.colo{border-top:1px solid var(--rule);padding-block:clamp(44px,6vw,86px) clamp(54px,7vw,104px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:clamp(22px,3.5vw,46px)}
+.cols h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:0 0 11px}
+.cols p{font-size:16.5px;max-width:33ch;margin:0 0 10px}
+.cols .y{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.05em}
+.sign{margin-top:clamp(36px,5vw,66px);padding-top:20px;border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
 .sign a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
-.sign a:hover{border-bottom-color:var(--ink);color:var(--ink)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.sign a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .75s ease,transform .75s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header class="wrap mast">
-  <h1>Awatif<br>Bechir <em>Youssouf</em></h1>
-  <p class="standfirst">Je travaille sur des données : les nettoyer, les modéliser, et en sortir une décision que quelqu'un peut prendre. Mathématiques et économie en licence, big data et business intelligence en master.</p>
-  <div class="mast-meta">
-    <span>Master 2 BIDABI · Université Sorbonne Paris Nord</span>
-    <span>Stage de fin d'études · 6 mois · dès début 2027</span>
-    <a href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
-    <a href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
-    <a href="https://github.com/awatifbechir14-blip">GitHub</a>
+<header class="wrap hero">
+  <div>
+    <h1>Awatif<br>Bechir<br>Youssouf</h1>
+    <p class="standfirst">Je nettoie des données, je les modélise, et j'en sors une décision que quelqu'un peut prendre.</p>
+    <div class="hero-meta">
+      <span>Master 2 BIDABI · Sorbonne Paris Nord</span>
+      <span>Stage de six mois · dès début 2027</span>
+      <a href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
+      <a href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
+      <a href="https://github.com/awatifbechir14-blip">GitHub</a>
+    </div>
+  </div>
+  <div class="swarm">
+    <svg id="sw" viewBox="0 0 520 340" role="img" aria-label="552 entreprises réparties entre répondantes et non répondantes au CDP Survey"></svg>
+    <p class="swarm-cap">552 entreprises de l'EURO&nbsp;STOXX&nbsp;600 · <b id="swA">313</b> ont répondu au CDP Survey, <b id="swB">239</b> non<br>Échantillon de mon modèle logit binaire sous R</p>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- 1. KAFKA -->
-  <section class="plate plate--figright rv">
-    <div class="pbody">
-      <p class="eyebrow">Temps réel · Master 2</p>
-      <h2><a href="projets/pipeline-tension-arterielle.html">Surveiller une tension artérielle sans attendre demain matin</a></h2>
-      <p>Un capteur émet une mesure par seconde au format FHIR. Kafka la transporte, un consommateur la teste contre quatre seuils cliniques, Elasticsearch la garde, Kibana la montre. Entre la mesure et l'alerte : une seconde.</p>
-      <p class="note">Ce qui m'a occupée le plus longtemps n'était pas le code mais les seuils : trop larges, l'alerte ne sert à rien ; trop serrés, le tableau de bord clignote en permanence.</p>
-      <a class="enter" href="projets/pipeline-tension-arterielle.html">Entrer dans le projet →</a>
+  <!-- KAFKA -->
+  <section class="plate pl--b rv">
+    <div class="body">
+      <p class="kick">Temps réel · Master 2</p>
+      <h2><a href="projets/pipeline-tension-arterielle.html">Une tension artérielle qui alerte en une seconde</a></h2>
+      <p>Un capteur émet une mesure par seconde au format FHIR. Kafka la transporte, un consommateur la teste contre quatre seuils cliniques, Elasticsearch la garde, Kibana la montre.</p>
+      <p class="note">Le plus long n'a pas été le code mais les seuils : trop larges, l'alerte ne sert à rien ; trop serrés, le tableau de bord clignote sans arrêt.</p>
+      <a class="enter" href="projets/pipeline-tension-arterielle.html">Entrer →</a>
     </div>
-    <figure>
-      <div class="monitor">
-        <svg viewBox="0 0 520 170" role="img" aria-label="Courbe de tension systolique simulée avec seuil d'alerte">
-          <line x1="0" y1="59" x2="520" y2="59" stroke="currentColor" stroke-opacity=".18" stroke-dasharray="3 4"/>
-          <text x="4" y="53" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" fill-opacity=".5">140 — seuil haut</text>
-          <path id="mline" fill="none" stroke="#1270A8" stroke-width="2" stroke-linejoin="round"/>
-          <circle id="mdot" r="3.5" fill="#1270A8"/>
+    <div>
+      <div class="live">
+        <svg viewBox="0 0 520 180" role="img" aria-label="Courbe de tension systolique avec seuil d'alerte">
+          <line x1="0" y1="62" x2="520" y2="62" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 5"/>
+          <text x="4" y="56" font-family="JetBrains Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".5">140 · seuil haut</text>
+          <path id="ml" fill="none" stroke="var(--app)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle id="md" r="4" fill="var(--app)"/>
         </svg>
-        <div class="mrow"><span>systolique</span><span><b id="mval">—</b> mmHg</span></div>
+        <div class="readout"><span>systolique</span><span><b id="mv">—</b> mmHg</span></div>
       </div>
-      <figcaption>fig. 1 — reconstruction de la détection, rejouée dans le navigateur</figcaption>
-    </figure>
-  </section>
-
-  <!-- 2. ECONOMETRIE -->
-  <section class="plate plate--figleft rv">
-    <figure>
-      <div class="figstack">
-        <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/econometrie-qualitative-logit-r/main/graphiques_rapport/figure7_courbe_roc.png" alt="Courbe ROC du modèle logit, AUC = 0,741" loading="lazy"></span>
-        <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/econometrie-qualitative-logit-r/main/graphiques_rapport/figure8_effets_marginaux.png" alt="Effets marginaux moyens du modèle logit complet" loading="lazy"></span>
-      </div>
-      <figcaption>fig. 2, 3 — sorties R brutes, telles que produites pour le rapport</figcaption>
-    </figure>
-    <div class="pbody">
-      <p class="eyebrow">Économétrie qualitative · R</p>
-      <h2><a href="projets/logit-rse.html">Qu'est-ce qui décide une entreprise à répondre sur sa politique RSE&nbsp;?</a></h2>
-      <p>552 entreprises, une variable binaire : répondre ou non à l'enquête. Trois modèles logit emboîtés, comparés par AIC et BIC, puis les effets marginaux pour lire les coefficients en points de probabilité.</p>
-      <p class="note">Le modèle retenu classe correctement sept cas sur dix. L'existence d'un comité RSE pèse plus que la taille de l'entreprise — c'était le résultat intéressant, et il tient.</p>
-      <a class="enter" href="projets/logit-rse.html">Entrer dans le projet →</a>
+      <p class="cap">Détection rejouée dans votre navigateur</p>
     </div>
   </section>
 
-  <!-- 3. CLASSICMODELS -->
-  <section class="plate plate--wide rv">
-    <div class="pbody">
-      <p class="eyebrow">Business intelligence · SQL</p>
+  <!-- ECONOMETRIE -->
+  <section class="plate pl--a rv">
+    <div>
+      <div class="live">
+        <svg viewBox="0 0 520 210" id="ab" role="img" aria-label="Comparaison des trois modèles logit par AIC et BIC"></svg>
+        <div class="readout"><span>modèle retenu</span><span><b>mod2</b> · AUC 0,741</span></div>
+      </div>
+      <p class="cap">AIC et BIC des trois modèles emboîtés — valeurs du rapport</p>
+    </div>
+    <div class="body">
+      <p class="kick">Économétrie qualitative · R</p>
+      <h2><a href="projets/logit-rse.html">Qui répond au questionnaire climat, et pourquoi</a></h2>
+      <p>552 entreprises, une variable binaire. Trois modèles logit emboîtés comparés par AIC, BIC et rapport de vraisemblance, puis les effets marginaux pour lire les coefficients en points de probabilité.</p>
+      <p class="note">Avoir un comité de développement durable multiplie par 2,7 les chances de répondre. La taille de l'entreprise compte moins que sa gouvernance — c'était le résultat intéressant, et il tient.</p>
+      <a class="enter" href="projets/logit-rse.html">Entrer →</a>
+    </div>
+  </section>
+
+  <!-- UNIGO -->
+  <section class="plate pl--b rv">
+    <div class="body">
+      <p class="kick">Conception · Master 1</p>
+      <h2><a href="projets/unigo.html">UniGo, une application qu'on peut essayer sans l'avoir codée</a></h2>
+      <p>Onze étapes, de la connexion par l'ENT jusqu'à l'évaluation mutuelle, en passant par le QR code scanné à la montée et le paiement déclenché à la clôture du trajet.</p>
+      <p class="note">Le projet s'est arrêté à la conception. J'ai rendu nos maquettes manipulables : sur la page du projet, l'application répond au doigt.</p>
+      <a class="enter" href="projets/unigo.html">Essayer le prototype →</a>
+    </div>
+    <div>
+      <div class="mini" aria-hidden="true">
+        <div class="scr">
+          <div class="mb"><span>7:45</span><span>UniGo</span></div>
+          <div class="mh"><div class="k">Étape 4 sur 11</div><div class="t">Demander une place</div></div>
+          <div class="mc">
+            <div class="r"><div class="k">Yasmine K. · 2 places</div><div class="v">7 h 45 · 1,50 €</div></div>
+            <div class="r"><div class="k">Malik T. · 1 place</div><div class="v">8 h 10 · 1,80 €</div></div>
+            <div class="btn">Envoyer la demande</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap" style="text-align:center">Onze écrans jouables sur la page du projet</p>
+    </div>
+  </section>
+
+  <!-- CLASSICMODELS -->
+  <section class="plate pl--w rv">
+    <div class="body">
+      <p class="kick">Business intelligence · SQL</p>
       <h2><a href="projets/classicmodels.html">Lire un chiffre d'affaires jusqu'au produit qui manque en stock</a></h2>
-      <p>Base ClassicModels, huit tables. J'ai écrit les requêtes qui répondent aux questions qu'un responsable des ventes pose vraiment : quels produits partent, quels clients portent le chiffre, et lesquels des vingt produits les plus vendus passent sous le seuil de réapprovisionnement.</p>
-      <a class="enter" href="projets/classicmodels.html">Entrer dans le projet →</a>
+      <p>Huit tables, et les questions qu'un responsable des ventes pose vraiment : quels produits partent, quels clients portent le chiffre, et lesquels des vingt plus vendus passent sous le seuil de réapprovisionnement.</p>
+      <a class="enter" href="projets/classicmodels.html">Entrer →</a>
     </div>
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/classicmodels-analysis/main/visualizations/ventes_par_mois.png" alt="Évolution des ventes par mois, deux pics marqués en fin d'année" loading="lazy"></span>
-      <figcaption>fig. 4 — les deux pics de novembre sont ce qui a orienté toute l'analyse suivante</figcaption>
-    </figure>
+    <div>
+      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/classicmodels-analysis/main/visualizations/ventes_par_mois.png" alt="Évolution des ventes par mois, deux pics marqués en novembre" loading="lazy"></span>
+      <p class="cap">Les deux pics de novembre ont orienté toute l'analyse suivante</p>
+    </div>
   </section>
 
-  <!-- 4. UNIGO -->
-  <section class="plate plate--figright rv">
-    <div class="pbody">
-      <p class="eyebrow">Conception · Master 1</p>
-      <h2><a href="projets/unigo.html">UniGo, une application de covoiturage étudiant qui n'a jamais été codée</a></h2>
-      <p>Onze étapes, de la connexion par l'ENT jusqu'à l'évaluation mutuelle, en passant par le QR code scanné à la montée et le paiement déclenché à la clôture du trajet. Cahier des charges, parcours, navigation, modèle de données.</p>
-      <p class="note">Je préfère le dire : le projet s'est arrêté à la conception. Ce que vous verrez est ce que nous avions spécifié, pas une application en service.</p>
-      <a class="enter" href="projets/unigo.html">Parcourir les onze étapes →</a>
+  <!-- PYSPARK -->
+  <section class="plate pl--a rv">
+    <div style="align-self:center">
+      <p class="bignum" id="bn">0<small>homicides enregistrés par le FBI entre 1980 et 2014, l'échantillon sur lequel nous avons appris PySpark.</small></p>
     </div>
-    <figure>
-      <span class="fig"><img src="https://raw.githubusercontent.com/awatifbechir14-blip/unigo-covoiturage-etudiant-conception/main/docs/images/02_parcours_utilisateur.png" alt="Parcours utilisateur UniGo en onze étapes" loading="lazy"></span>
-      <figcaption>fig. 5 — parcours utilisateur, passager et conducteur</figcaption>
-    </figure>
-  </section>
-
-  <!-- 5. PYSPARK -->
-  <section class="plate plate--figleft rv">
-    <div class="pbody" style="align-self:center">
-      <p class="bignum">910&nbsp;416<small>homicides enregistrés par le FBI entre 1980 et 2014, l'échantillon sur lequel nous avons appris PySpark.</small></p>
-    </div>
-    <div class="pbody">
-      <p class="eyebrow">Traitement distribué · PySpark</p>
+    <div class="body">
+      <p class="kick">Traitement distribué · PySpark</p>
       <h2><a href="projets/pyspark-homicides.html">Quand le fichier ne tient plus en mémoire</a></h2>
-      <p>Analyse exploratoire sur Google Colab : chargement, typage, agrégations par État, par année, par relation entre victime et auteur. L'intérêt du projet n'était pas le résultat criminologique mais le changement de méthode qu'impose le volume.</p>
-      <a class="enter" href="projets/pyspark-homicides.html">Entrer dans le projet →</a>
+      <p>Analyse exploratoire sur Google Colab : chargement, typage, agrégations par État, par année, par relation entre la victime et l'auteur.</p>
+      <p class="note">L'intérêt n'était pas le résultat criminologique mais le changement de méthode qu'impose le volume.</p>
+      <a class="enter" href="projets/pyspark-homicides.html">Entrer →</a>
     </div>
   </section>
 
-  <!-- 6. FRAUDE -->
-  <section class="plate plate--figright rv">
-    <div class="pbody">
-      <p class="eyebrow">Programmation épurée · Python</p>
+  <!-- FRAUDE -->
+  <section class="plate pl--b rv">
+    <div class="body">
+      <p class="kick">Programmation épurée · Python</p>
       <h2><a href="projets/detecteur-fraude.html">Un détecteur d'anomalies écrit pour être relu</a></h2>
-      <p>Projet de groupe sur le code propre : objets, responsabilités séparées, tests. La contrainte n'était pas de détecter la fraude le mieux possible, mais d'écrire un code qu'un autre développeur reprend sans explication orale.</p>
-      <a class="enter" href="projets/detecteur-fraude.html">Entrer dans le projet →</a>
+      <p>Projet de groupe sur le code propre : objets, responsabilités séparées, tests. La contrainte n'était pas de détecter le mieux possible, mais d'écrire un code qu'un autre développeur reprend sans explication orale.</p>
+      <a class="enter" href="projets/detecteur-fraude.html">Entrer →</a>
     </div>
-    <figure>
-      <div class="codeplate"><span class="c"># la règle, telle qu'elle est écrite</span>
-def detecter_anomalies(systolic, diastolic):
-    anomalies = []
-    if systolic &gt; 140:
-        anomalies.append("hypertension_systolique")
-    elif systolic &lt; 90:
-        anomalies.append("hypotension_systolique")
-    <span class="c">...</span>
-    return anomalies</div>
-      <figcaption>fig. 6 — quatre seuils, aucune dépendance, testable en une ligne</figcaption>
-    </figure>
+    <div>
+      <div class="live">
+        <div class="gauge" id="gg">
+          <div class="g"><div class="lab">Hypertension</div><div class="val">&gt; 140</div><div class="bar"><i data-w="78"></i></div></div>
+          <div class="g"><div class="lab">Hypotension</div><div class="val">&lt; 90</div><div class="bar"><i data-w="34"></i></div></div>
+          <div class="g"><div class="lab">Diastole haute</div><div class="val">&gt; 90</div><div class="bar"><i data-w="62"></i></div></div>
+          <div class="g"><div class="lab">Diastole basse</div><div class="val">&lt; 60</div><div class="bar"><i data-w="21"></i></div></div>
+        </div>
+      </div>
+      <p class="cap">Quatre règles, aucune dépendance, testables en une ligne</p>
+    </div>
   </section>
 
-  <!-- 7. SAFA -->
-  <section class="plate plate--wide rv">
-    <div class="pbody">
-      <p class="eyebrow">Mission startup · en cours</p>
+  <!-- SAFA -->
+  <section class="plate pl--w rv">
+    <div class="body">
+      <p class="kick">Mission startup · en cours</p>
       <h2>SAFA — accompagner une jeune entreprise sur ses données</h2>
-      <p>Équipe de cinq, étudiants du master data et du master conseil. Mission en cours : comprendre le besoin, cadrer ce qui est mesurable, proposer ce qui peut être suivi sans y passer la semaine.</p>
+      <p>Équipe de cinq, étudiants du master data et du master conseil. Comprendre le besoin, cadrer ce qui est mesurable, proposer ce qui peut être suivi sans y passer la semaine.</p>
       <p class="note">Je mettrai cette page à jour quand la mission sera rendue. Écrire les conclusions avant de les avoir n'aurait pas de sens.</p>
     </div>
   </section>
 
 </main>
 
-<footer class="wrap colophon">
-  <h2>Le reste du dossier</h2>
+<footer class="wrap colo">
   <div class="cols">
     <div>
       <h3>Formation</h3>
@@ -307,33 +299,138 @@ def detecter_anomalies(systolic, diastolic):
 </footer>
 
 <script>
-(function(){
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{rootMargin:'0px 0px -60px 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // mini-moniteur : série pseudo-aléatoire stable, pas de données réelles
-  var line=document.getElementById('mline'), dot=document.getElementById('mdot'), val=document.getElementById('mval');
-  if(!line) return;
-  var W=520,H=170,n=72,lo=85,hi=165;
-  var y=function(v){ return H-8-(v-lo)/(hi-lo)*(H-20); };
-  var seed=7, rnd=function(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
-  var d=[],cur=118;
-  for(var i=0;i<n;i++){ cur+=(rnd()-.5)*9; if(i===44) cur=147; if(i===45) cur=152; cur=Math.max(96,Math.min(158,cur)); d.push(cur); }
-  var k=0;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function draw(upTo){
-    var p='';
-    for(var i=0;i<=upTo;i++){ p+=(i?'L':'M')+(i*(W/(n-1))).toFixed(1)+' '+y(d[i]).toFixed(1); }
-    line.setAttribute('d',p);
-    dot.setAttribute('cx',(upTo*(W/(n-1))).toFixed(1)); dot.setAttribute('cy',y(d[upTo]).toFixed(1));
-    dot.setAttribute('fill', d[upTo]>140 ? '#B4543A' : '#1270A8');
-    val.textContent=Math.round(d[upTo]);
+/* ---- essaim des 552 entreprises ---- */
+(function(){
+  var sv=document.getElementById('sw'); if(!sv) return;
+  var N=552, REP=313, W=520, H=340, pts=[], s=13;
+  function rnd(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; }
+  var frag='';
+  for(var i=0;i<N;i++){
+    var rep=i<REP;
+    var col=rep?i%22:i%17, row=rep?Math.floor(i/22):Math.floor((i-REP)/17);
+    var tx=rep?(26+col*11):(300+col*11), ty=66+row*11.4;
+    pts.push({x:W/2+(rnd()-.5)*W*.9, y:H/2+(rnd()-.5)*H*.8, tx:tx, ty:ty, rep:rep});
+    frag+='<circle r="3.1" cx="'+pts[i].x.toFixed(1)+'" cy="'+pts[i].y.toFixed(1)+'" fill="'+(rep?'var(--accent)':'var(--muted)')+'" opacity="'+(rep?.85:.4)+'"/>';
   }
-  if(reduce){ draw(n-1); return; }
-  setInterval(function(){ k=(k+1)%n; draw(k); }, 110);
-  draw(0);
+  sv.innerHTML=frag
+    +'<text x="26" y="44" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="1.4" fill="var(--accent)">RÉPONDANTES</text>'
+    +'<text x="300" y="44" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="1.4" fill="var(--muted)">NON RÉPONDANTES</text>';
+  var cs=sv.querySelectorAll('circle');
+  if(RM){ pts.forEach(function(p,i){ cs[i].setAttribute('cx',p.tx); cs[i].setAttribute('cy',p.ty); }); return; }
+  var t=0;
+  function step(){
+    t+=0.018; if(t>1) t=1;
+    var e=1-Math.pow(1-t,3);
+    for(var i=0;i<N;i++){
+      var p=pts[i], d=i/N*0.3, k=Math.max(0,Math.min(1,(e-d)/(1-d)));
+      cs[i].setAttribute('cx',(p.x+(p.tx-p.x)*k).toFixed(1));
+      cs[i].setAttribute('cy',(p.y+(p.ty-p.y)*k).toFixed(1));
+    }
+    if(t<1) requestAnimationFrame(step);
+  }
+  setTimeout(function(){ requestAnimationFrame(step); },420);
+})();
+
+/* ---- moniteur tension ---- */
+(function(){
+  var line=document.getElementById('ml'),dot=document.getElementById('md'),val=document.getElementById('mv');
+  if(!line) return;
+  var W=520,H=180,n=74,lo=85,hi=165;
+  function y(v){ return H-10-(v-lo)/(hi-lo)*(H-26); }
+  var s=7; function r(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; }
+  var d=[],c=118;
+  for(var i=0;i<n;i++){ c+=(r()-.5)*9; if(i===46)c=147; if(i===47)c=153; c=Math.max(96,Math.min(158,c)); d.push(c); }
+  function draw(u){
+    var p='';
+    for(var i=0;i<=u;i++) p+=(i?'L':'M')+(i*(W/(n-1))).toFixed(1)+' '+y(d[i]).toFixed(1);
+    line.setAttribute('d',p);
+    dot.setAttribute('cx',(u*(W/(n-1))).toFixed(1)); dot.setAttribute('cy',y(d[u]).toFixed(1));
+    dot.setAttribute('fill', d[u]>140?'var(--accent)':'var(--app)');
+    val.textContent=Math.round(d[u]);
+  }
+  if(RM){ draw(n-1); return; }
+  var k=0; draw(0);
+  setInterval(function(){ k=(k+1)%n; draw(k); },115);
+})();
+
+/* ---- AIC / BIC ---- */
+(function(){
+  var sv=document.getElementById('ab'); if(!sv) return;
+  var M=[{n:'mod0',a:757.28,b:761.60},{n:'mod1',a:683.67,b:700.93},{n:'mod2',a:673.75,b:708.26}];
+  var W=520,H=210,base=172,lo=650,hi=775,bw=38;
+  function hgt(v){ return (v-lo)/(hi-lo)*(base-26); }
+  var g='';
+  M.forEach(function(m,i){
+    var x=70+i*150;
+    g+='<rect class="bar-a" x="'+x+'" y="'+base+'" width="'+bw+'" height="0" fill="var(--accent)" opacity=".85"/>'
+      +'<rect class="bar-b" x="'+(x+bw+9)+'" y="'+base+'" width="'+bw+'" height="0" fill="var(--muted)" opacity=".45"/>'
+      +'<text x="'+(x+bw+4)+'" y="'+(base+20)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="currentColor" opacity=".65">'+m.n+'</text>'
+      +'<text class="lb-a" x="'+(x+bw/2)+'" y="'+base+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="currentColor" opacity="0">'+m.a.toFixed(0)+'</text>'
+      +'<text class="lb-b" x="'+(x+bw*1.5+9)+'" y="'+base+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="currentColor" opacity="0">'+m.b.toFixed(0)+'</text>';
+  });
+  g+='<text x="70" y="20" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.2" fill="var(--accent)">AIC</text>'
+   + '<text x="110" y="20" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.2" fill="currentColor" opacity=".5">BIC</text>'
+   + '<line x1="60" y1="'+base+'" x2="500" y2="'+base+'" stroke="currentColor" stroke-opacity=".2"/>';
+  sv.innerHTML=g;
+  var A=sv.querySelectorAll('.bar-a'),B=sv.querySelectorAll('.bar-b'),
+      LA=sv.querySelectorAll('.lb-a'),LB=sv.querySelectorAll('.lb-b');
+  function grow(){
+    M.forEach(function(m,i){
+      var ha=hgt(m.a),hb=hgt(m.b);
+      setTimeout(function(){
+        A[i].style.transition=B[i].style.transition='all .8s cubic-bezier(.4,0,.2,1)';
+        A[i].setAttribute('height',ha); A[i].setAttribute('y',base-ha);
+        B[i].setAttribute('height',hb); B[i].setAttribute('y',base-hb);
+        LA[i].setAttribute('y',base-ha-6); LB[i].setAttribute('y',base-hb-6);
+        LA[i].style.transition=LB[i].style.transition='opacity .5s .5s';
+        LA[i].setAttribute('opacity','.75'); LB[i].setAttribute('opacity','.5');
+      }, RM?0:i*160);
+    });
+  }
+  new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ grow(); o.disconnect(); } }); },{threshold:.3}).observe(sv);
+})();
+
+/* ---- grand nombre ---- */
+(function(){
+  var el=document.getElementById('bn'); if(!el) return;
+  var target=910416, sm=el.querySelector('small');
+  function fmt(v){ return v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' '); }
+  if(RM){ el.firstChild.textContent=fmt(target); return; }
+  new IntersectionObserver(function(es,o){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; o.disconnect();
+      var t0=null;
+      function run(ts){
+        t0=t0||ts; var k=Math.min(1,(ts-t0)/1600), e2=1-Math.pow(1-k,3);
+        el.firstChild.textContent=fmt(Math.round(target*e2));
+        if(k<1) requestAnimationFrame(run);
+      }
+      requestAnimationFrame(run);
+    });
+  },{threshold:.4}).observe(el);
+})();
+
+/* ---- jauges seuils ---- */
+(function(){
+  var gg=document.getElementById('gg'); if(!gg) return;
+  new IntersectionObserver(function(es,o){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return; o.disconnect();
+      gg.querySelectorAll('i').forEach(function(b,i){
+        setTimeout(function(){ b.style.width=b.getAttribute('data-w')+'%'; }, RM?0:i*120);
+      });
+    });
+  },{threshold:.4}).observe(gg);
+})();
+
+/* ---- reveal ---- */
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -70px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
