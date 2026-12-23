@@ -197,8 +197,8 @@ details.more dd{margin:0;font-size:.97rem}
     <div class="copy">
       <p class="kicker">Master 2 BIDABI · stage dès mars 2027</p>
       <h1 id="titre">Je tisse des données <span class="ser">en décisions lisibles.</span></h1>
-      <p class="lead">Je m'appelle Awatif. Étudiante en Master 2 Big Data, Analyse et Business Intelligence, je cherche un stage data ou BI de 3 à 6 mois en Île-de-France.</p>
-      <p class="lead">Chaque fil du tissage est un de mes projets. Passe dessus pour le retrouver, ma part comprise.</p>
+      <p class="lead">Je m'appelle Awatif. Étudiante en Master 2 Big Data, Analyse et Business Intelligence, je cherche mon stage de fin d'études en data ou en business intelligence : 6 mois dès début 2027, en Île-de-France.</p>
+      <p class="lead">Chaque fil du tissage est un de mes projets. Passez dessus pour le retrouver, ma part comprise.</p>
       <div class="actions">
         <a class="btn primary" href="#projets">Voir les projets</a>
         <a class="btn" href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
@@ -208,7 +208,7 @@ details.more dd{margin:0;font-size:.97rem}
     <figure class="weave" aria-label="Tissage : chaque bande de couleur représente un de mes six projets détaillés">
       <canvas id="weave" width="520" height="420" aria-hidden="true"></canvas>
       <ul class="threads" id="threads"></ul>
-      <figcaption id="wcap">Survole un fil pour le lire. Clique pour ouvrir le projet.</figcaption>
+      <figcaption id="wcap">Survolez un fil pour le lire. Cliquez pour ouvrir le projet.</figcaption>
     </figure>
   </div>
 </section>
@@ -421,7 +421,7 @@ details.more dd{margin:0;font-size:.97rem}
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="wrap">
     <h2 id="h-contact">Parlons de mon <span class="ser" style="color:#F7CF5A">prochain stage data.</span></h2>
-    <p>Je cherche un stage data ou BI de 3 à 6 mois en Île-de-France, à partir de mars 2027. Un message avec le nom de l'entreprise et le poste suffit, je réponds avec mon CV adapté.</p>
+    <p>Je cherche mon stage de fin d'études en data ou en business intelligence : 6 mois dès début 2027, en Île-de-France. Un message avec le nom de l'entreprise et le poste suffit, je réponds avec mon CV adapté.</p>
     <div class="links">
       <a class="btn primary" href="mailto:awatifbechir14@gmail.com">awatifbechir14@gmail.com</a>
       <a class="btn" href="https://www.linkedin.com/in/awatif-bechir-youssouf-447813258/">LinkedIn</a>
@@ -488,7 +488,7 @@ details.more dd{margin:0;font-size:.97rem}
     active=i;draw();
     btns.forEach(function(b,k){b.classList.toggle('on',k===i);});
     [].forEach.call(document.querySelectorAll('.case'),function(el,k){el.classList.toggle('hl',k===i);});
-    cap.textContent=i<0?'Survole un fil pour le lire. Clique pour ouvrir le projet.':names[i]+' · clique pour ouvrir le projet.';
+    cap.textContent=i<0?'Survolez un fil pour le lire. Cliquez pour ouvrir le projet.':names[i]+' · cliquez pour ouvrir le projet.';
   }
   function go(i){var t=document.getElementById('p'+(i+1));if(!t)return;apply('all','');t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}
   btns.forEach(function(b,k){
