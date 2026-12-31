@@ -209,6 +209,125 @@ window.PROJETS=[
   "photo": "img/photo_tension.jpg"
  },
  {
+  "k": "licence",
+  "t": "Récidive du cancer de la thyroïde : l'âge ou le tabac ?",
+  "c": "Stage de fin de licence, statistique sous R, 2025",
+  "df": "383 patients suivis au moins dix ans. Une étude pour séparer deux facteurs qui avancent ensemble, défendue devant un jury.",
+  "q": "Les patients âgés rechutent plus souvent, et ils fument aussi davantage. Est-ce l'âge qui compte, le tabac, ou les deux ?",
+  "role": "Travail individuel à l'université d'Évry : la question, le nettoyage, les graphiques, les tests, un rapport de 23 pages en LaTeX et une soutenance le 5 juin 2025. Les données sont publiques, réunies par S. Borzooei et A. Tarokhian.",
+  "res": [
+   [
+    "Patients",
+    "383"
+   ],
+   [
+    "Effet du tabac",
+    "+37 points"
+   ],
+   [
+    "Effet d'une année",
+    "+0,5 point"
+   ],
+   [
+    "Khi-deux, p",
+    "0,0001"
+   ]
+  ],
+  "lim": "Ce sont des données observées : je montre un lien, pas une cause. Il n'y a que 49 fumeurs, le stade du cancer n'est pas dans le modèle, et je n'ai pas établi si les deux effets se renforcent l'un l'autre.",
+  "tl": [
+   "R",
+   "ggplot2",
+   "dplyr",
+   "Khi-deux",
+   "Régression logistique",
+   "Effets marginaux",
+   "LaTeX",
+   "Beamer"
+  ],
+  "repo": "",
+  "src": [
+   [
+    "Les données, UCI Machine Learning Repository",
+    "https://doi.org/10.24432/C5632J"
+   ]
+  ],
+  "s": [
+   {
+    "h": "Comprendre les données avant de calculer",
+    "p": [
+     "Chaque ligne est un patient, décrit par seize caractéristiques et une réponse : le cancer est-il revenu ? C'est le cas pour 108 patients sur 383, soit 28 %.",
+     "Je renomme les réponses en français et je crée une variable à trois niveaux, car un ancien fumeur n'est ni un fumeur ni quelqu'un qui n'a jamais fumé."
+    ],
+    "m": {
+     "file": "Rapport de stage, préparation",
+     "code": "Thyroid$etat_tabagisme <- with(Thyroid,\n  ifelse(Smoking == \"Fumeur\", \"Fumeur actuel\",\n  ifelse(Hx.Smoking == \"Ancien-Fumeur\", \"Ancien-Fumeur\",\n         \"Jamais Fumé\")))",
+     "out": "  Jamais Fumé  Ancien-Fumeur  Fumeur actuel\n          318             16             49",
+     "cap": "Code de mon rapport, raccourci. Aucune valeur manquante dans la base."
+    }
+   },
+   {
+    "h": "Regarder l'âge",
+    "p": [
+     "L'âge médian est de 44,5 ans chez les patients qui ont rechuté, contre 36 ans chez les autres. L'écart se voit tout de suite.",
+     "À ce stade, on pourrait conclure que l'âge explique la récidive. Ce serait trop rapide."
+    ],
+    "m": {
+     "img": "img/lic_age.jpg",
+     "cap": "Graphique de mon rapport, remis en forme."
+    }
+   },
+   {
+    "h": "Regarder le tabac",
+    "p": [
+     "Je compare ensuite la réponse au premier traitement. Chez les fumeurs, 59 % ont encore des lésions visibles après. Chez ceux qui n'ont jamais fumé, 19 %.",
+     "Les anciens fumeurs ressemblent à ceux qui n'ont jamais fumé, mais ils ne sont que 16. Je n'en tire rien de plus."
+    ],
+    "m": {
+     "img": "img/lic_tabac.jpg",
+     "cap": "Graphique de mon rapport, remis en forme."
+    }
+   },
+   {
+    "h": "Vérifier que les deux sont liés",
+    "p": [
+     "Je coupe l'âge à 45 ans, un seuil que la classification américaine des cancers utilisait pour la thyroïde. À partir de 45 ans, 22 % des patients fument, contre 8 % avant.",
+     "Un test du khi-deux dit si un tel écart peut venir du hasard. Avant de le lancer, je contrôle que les effectifs attendus dépassent 5 dans chaque case, sinon le test n'est pas valable."
+    ],
+    "m": {
+     "file": "Rapport de stage, test du khi-deux",
+     "code": "chisq.test(Ageclasse, Smoking)",
+     "out": "            Non-Fumeur  Fumeur\nmoins de 45        233      20\n45 et plus         101      29\n\nX-squared = 14.701, df = 1, p-value = 0.000126",
+     "cap": "L'âge et le tabac sont liés : regarder l'un sans l'autre mélange les deux effets."
+    }
+   },
+   {
+    "h": "Séparer les deux effets",
+    "p": [
+     "La récidive est un oui ou un non, donc j'utilise une régression logistique, avec l'âge et le tabac dans le même modèle. Les coefficients bruts ne se lisent pas directement. Je calcule les effets marginaux, qui se lisent en points de probabilité.",
+     "À âge égal, un fumeur a environ 37 points de plus. Une année de plus, à tabac égal, n'en ajoute que 0,5."
+    ],
+    "m": {
+     "file": "Rapport de stage, modèle logit",
+     "code": "effet_indep <- glm(Recurred ~ Smoking + Age,\n                   data = Thyroid,\n                   family = binomial(link = \"logit\"))\nsummary(margins(effet_indep))",
+     "out": "        factor    AME     SE      z      p\n           Age 0.0048 0.0014 3.4579 0.0005\n SmokingFumeur 0.3676 0.0794 4.6320 0.0000",
+     "cap": "Modèle relancé le 31 décembre 2026 : mêmes résultats que dans le rapport."
+    }
+   },
+   {
+    "h": "Montrer le résultat à quelqu'un qui ne fait pas de statistiques",
+    "p": [
+     "Un tableau de coefficients ne parle à personne. Une courbe, si. L'écart vertical entre les deux lignes est l'effet du tabac, la pente est celui de l'âge.",
+     "La zone claire est l'incertitude. Elle est large chez les fumeurs, parce qu'ils ne sont que 49."
+    ],
+    "m": {
+     "img": "img/lic_modele.jpg",
+     "cap": "Tracé le 31 décembre 2026 à partir du modèle de mon rapport. Une moyenne sur ces 383 patients, pas un outil de diagnostic."
+    }
+   }
+  ],
+  "photo": "img/photo_licence.jpg"
+ },
+ {
   "k": "unigo",
   "t": "UniGo : conception d'une application de covoiturage étudiant",
   "c": "MasterLab, master 1, équipe de huit",
@@ -347,6 +466,7 @@ window.PROJETS=[
    "pandas",
    "matplotlib"
   ],
+  "repo": "",
   "s": [
    {
     "h": "Comprendre la base",
@@ -967,6 +1087,7 @@ window.PROJETS=[
    "LOF",
    "pytest"
   ],
+  "repo": "",
   "s": [
    {
     "h": "Créer des données crédibles",
@@ -1060,6 +1181,7 @@ window.PROJETS=[
    "UCDP/PRIO",
    "Effets fixes"
   ],
+  "repo": "",
   "s": [
    {
     "h": "Récupérer les flux d'aide",
@@ -1126,5 +1248,235 @@ window.PROJETS=[
    }
   ],
   "photo": "img/photo_apd.jpg"
+ },
+ {
+  "k": "arkanoid",
+  "t": "Arkanoid, un jeu programmé avec Processing",
+  "c": "Programmation impérative, première année de licence, 2023",
+  "df": "Une balle, une raquette, un personnage en cage. 493 lignes de code, et vous pouvez y jouer ici.",
+  "q": "Comment faire tenir un jeu entier, avec ses règles, son dessin, ses sons et ses écrans, dans un programme qui se répète des dizaines de fois par seconde ?",
+  "role": "Devoir individuel de première année. L'énoncé découpait le jeu en étapes. J'ai été aidée par une professeure qui m'expliquait ce que je ne comprenais pas, et je l'ai signalé dans l'en-tête de mon code.",
+  "res": [
+   [
+    "Lignes de code",
+    "493"
+   ],
+   [
+    "États du jeu",
+    "3"
+   ],
+   [
+    "Par touche",
+    "10 points"
+   ],
+   [
+    "Rendu",
+    "février 2023"
+   ]
+  ],
+  "lim": "Le jeu n'a pas de briques : la fonction existe dans mon code, mais elle est vide. Le rebond sur la cage est approximatif, il faut relancer le programme après une partie perdue, et les images sont relues à chaque passage de la boucle, ce qui ralentit le jeu.",
+  "tl": [
+   "Processing",
+   "Programmation impérative",
+   "Fonctions",
+   "Boucle de rendu",
+   "Collisions",
+   "Trigonométrie"
+  ],
+  "repo": "",
+  "s": [
+   {
+    "h": "Le jeu, à essayer",
+    "p": [
+     "La balle rebondit sur les murs, la raquette et la cage. Toucher la cage rapporte 10 points. Si la balle passe sous la raquette, la partie est finie et le score repart à zéro.",
+     "La vidéo montre mon programme d'origine. Le bouton Jouer lance les mêmes règles, réécrites en JavaScript pour votre navigateur."
+    ],
+    "m": {
+     "vif": "ark",
+     "cap": "Mon jeu en marche, filmé en janvier 2023."
+    }
+   },
+   {
+    "h": "Découper le jeu en trois états",
+    "p": [
+     "Processing appelle la fonction draw() en boucle. Tout le jeu passe donc par elle, y compris l'attente et la fin de partie.",
+     "J'utilise une variable, etat, qui vaut INIT, GO ou OVER. La balle n'avance que dans l'état GO. La touche espace lance la partie."
+    ],
+    "m": {
+     "file": "Arkanoid.pde, la boucle",
+     "code": "void draw() {\n  afficheJeu();\n  if (etat == INIT) {\n    afficheEcran(\"GET READY\");\n  } else if (etat == GO) {\n    deplaceBalle();\n    rebondMurs();\n    rebondRaquette();\n    rebondBoss(x1, y1, newBalleX, newBalleY);\n    miseAJourBalle();\n  } else if (etat == OVER) {\n    afficheEcran(\"GAME OVER\");\n  }\n}",
+     "out": "",
+     "cap": "Toute la partie tient dans ces quelques lignes, chacune renvoie à une fonction."
+    }
+   },
+   {
+    "h": "Dessiner le personnage avec des formes simples",
+    "p": [
+     "Le personnage n'est pas une image. Ce sont trois triangles, des ellipses, un rectangle et un quadrilatère, placés à la main avec leurs coordonnées.",
+     "L'ordre compte : ce qui est dessiné en dernier passe devant. La tête vient après les oreilles, les pupilles après les yeux. Je réduis ensuite le tout de moitié pour le faire entrer dans la cage."
+    ],
+    "m": {
+     "img": "img/ark_boss.jpg",
+     "cap": "À gauche, le dessin seul, tracé à partir des coordonnées de mon code. À droite, dans le jeu."
+    }
+   },
+   {
+    "h": "Faire partir la balle",
+    "p": [
+     "La balle démarre avec un angle au hasard, toujours vers le haut, entre 45 degrés à gauche et 45 degrés à droite.",
+     "Le cosinus et le sinus transforment cet angle en deux vitesses, une horizontale et une verticale. La balle va ainsi à la même allure dans toutes les directions."
+    ],
+    "m": {
+     "file": "Arkanoid.pde, le départ",
+     "code": "float angle = random(5*PI/4, 7*PI/4);\nballeVx = balleVitesse * cos(angle);\nballeVy = balleVitesse * sin(angle);",
+     "out": "",
+     "cap": "Dans Processing, l'axe vertical descend : un sinus négatif fait donc monter la balle."
+    }
+   },
+   {
+    "h": "Rebondir sur un mur",
+    "p": [
+     "Pour rebondir sur un mur vertical, il suffit d'inverser la vitesse horizontale. Mais si la balle a déjà dépassé le mur, elle resterait coincée dedans et vibrerait.",
+     "Je la replace donc exactement au bord avant de continuer."
+    ],
+    "m": {
+     "file": "Arkanoid.pde, les murs",
+     "code": "if (newBalleX > (maxX - balleD/2) || newBalleX < (minX + balleD/2)) {\n  balleVx = balleVx * -1;\n  soundMur.play();\n  if (newBalleX > (maxX - balleD/2)) {\n    newBalleX = maxX - balleD/2;\n  } else {\n    newBalleX = minX + balleD/2;\n  }\n}",
+     "out": "",
+     "cap": "Le test tient compte du rayon de la balle, pas seulement de son centre."
+    }
+   },
+   {
+    "h": "Ne pas traverser la raquette",
+    "p": [
+     "La balle avance de 10 pixels à chaque image. Elle peut donc être au-dessus de la raquette à une image et en dessous à la suivante, sans jamais la toucher.",
+     "La solution est de comparer deux positions : avant, elle était au-dessus ; maintenant, elle est passée dessous, et elle est bien entre les deux bords. Alors elle a touché."
+    ],
+    "m": {
+     "file": "Arkanoid.pde, la raquette",
+     "code": "if (balleY <= raquetteY - balleD/2 - raquetteH/2\n    && newBalleY >= raquetteY - balleD/2 - raquetteH/2\n    && newBalleX <= raquetteX + raquetteL/2\n    && newBalleX >= raquetteX - raquetteL/2) {\n  newBalleY = raquetteY - balleD/2 - raquetteH/2;\n  balleVy = balleVy * -1;\n  soundRaquette.play();\n}",
+     "out": "",
+     "cap": "Quatre conditions, toutes nécessaires."
+    }
+   }
+  ],
+  "photo": "img/photo_arkanoid.jpg"
+ },
+ {
+  "k": "euclide",
+  "t": "La théorie des proportions dans les Éléments d'Euclide",
+  "c": "Mémoire de mathématiques, deuxième année de licence, 2023",
+  "df": "Retrouver le résultat de Thalès sans aucun nombre, seulement en comparant des aires. Un mémoire de 14 pages, avec une figure à manipuler.",
+  "q": "Comment Euclide pouvait-il parler de rapports entre des longueurs, alors que les nombres réels n'existaient pas ?",
+  "role": "Mémoire individuel, écrit en LaTeX et rendu en décembre 2023. Il porte sur les livres V et VI. La démonstration suit une version publiée par l'académie de Versailles, que j'ai détaillée étape par étape.",
+  "res": [
+   [
+    "Mémoire",
+    "14 pages"
+   ],
+   [
+    "Livres étudiés",
+    "V et VI"
+   ],
+   [
+    "Rapports démontrés",
+    "3"
+   ],
+   [
+    "Nombre d'or",
+    "1,618"
+   ]
+  ],
+  "lim": "Je me suis appuyée surtout sur des sources en ligne, pas sur une édition commentée du texte d'Euclide. La démonstration ne traite que le sens direct : la réciproque est énoncée, pas démontrée.",
+  "tl": [
+   "Géométrie",
+   "Démonstration",
+   "Histoire des mathématiques",
+   "LaTeX"
+  ],
+  "repo": "",
+  "src": [
+   [
+    "Le livre V, édition commentée de D. Joyce",
+    "https://mathcs.clarku.edu/~djoyce/elements/bookV/bookV.html"
+   ],
+   [
+    "Le livre VI, proposition 1, Clay Mathematics Institute",
+    "https://www.claymath.org/library/historical/euclid/files/elem.6.1.html"
+   ]
+  ],
+  "s": [
+   {
+    "h": "Dire que deux rapports sont égaux, sans calculer",
+    "p": [
+     "Le livre V, inspiré des travaux d'Eudoxe, ne définit pas un rapport comme un nombre. Il dit quand deux rapports sont les mêmes. On multiplie la première et la troisième grandeur par un entier m, la deuxième et la quatrième par un entier n, et on compare.",
+     "Si les deux comparaisons donnent toujours le même signe, quels que soient m et n, les rapports sont égaux. L'intérêt est que cela marche même pour des longueurs sans mesure commune, comme le côté d'un carré et sa diagonale."
+    ],
+    "m": {
+     "file": "Livre V, définition 5",
+     "code": "A = 3, B = 2, C = 6, D = 4\nA/B = C/D  si, pour tous m et n,\nmA et nB se comparent comme mC et nD",
+     "out": "m  n     mA ? nB      mC ? nD\n1  1      3 > 2        6 > 4\n1  2      3 < 4        6 < 8\n2  3      6 = 6       12 = 12\n2  4      6 < 8       12 < 16\n3  4      9 > 8       18 > 16",
+     "cap": "Exemple numérique ajouté pour cette page. Cinq essais illustrent la règle, ils ne la prouvent pas."
+    }
+   },
+   {
+    "h": "Passer aux aires",
+    "p": [
+     "La première proposition du livre VI relie les longueurs aux surfaces : deux triangles de même hauteur sont entre eux comme leurs bases. Si une base est deux fois plus longue, l'aire est deux fois plus grande.",
+     "C'est l'outil de tout le mémoire. Il permet de remplacer un rapport de longueurs par un rapport d'aires, puis de revenir."
+    ],
+    "m": {
+     "img": "img/euc_bases.jpg",
+     "cap": "Même hauteur : le rapport des aires est celui des bases."
+    }
+   },
+   {
+    "h": "La figure à manipuler",
+    "p": [
+     "Dans un triangle ABC, on trace une droite DE parallèle à BC, puis les segments DC et BE. Les triangles BDC et BEC ont la même base, BC. Comme DE est parallèle à BC, ils ont aussi la même hauteur, donc la même aire.",
+     "Déplacez la droite, puis le sommet. Les deux aires changent, mais restent égales entre elles, et les trois rapports restent égaux aussi."
+    ],
+    "m": {
+     "vif": "euclide",
+     "cap": "Figure refaite pour cette page. Les aires et les rapports sont calculés à partir des points affichés."
+    }
+   },
+   {
+    "h": "De l'égalité des aires à celle des longueurs",
+    "p": [
+     "On retire ces deux aires égales du grand triangle. Il reste ADC et AEB, qui ont donc la même aire eux aussi.",
+     "ADC et ABC partagent la même hauteur issue de C, donc leurs aires sont entre elles comme AD et AB. De l'autre côté, AEB et ABC sont entre elles comme AE et AC. Les deux rapports sont égaux."
+    ],
+    "m": {
+     "file": "La démonstration",
+     "code": "aire(BDC) = aire(BEC)\naire(ADC) = aire(ABC) - aire(BDC)\naire(AEB) = aire(ABC) - aire(BEC)\ndonc  aire(ADC) = aire(AEB)\n\naire(ADC) / aire(ABC) = AD / AB\naire(AEB) / aire(ABC) = AE / AC",
+     "out": "AD / AB = AE / AC",
+     "cap": "Le cœur du mémoire : aucune longueur n'a été mesurée."
+    }
+   },
+   {
+    "h": "Le troisième rapport",
+    "p": [
+     "Il manque DE sur BC. On trace la hauteur AK, qui coupe DE en L et partage le triangle en deux.",
+     "Le même raisonnement s'applique de chaque côté : DL sur BK et LE sur KC valent tous les deux AL sur AK. En réunissant les deux morceaux, on obtient DE sur BC, et les trois rapports sont égaux."
+    ],
+    "m": {
+     "img": "img/euc_hauteur.jpg",
+     "cap": "La hauteur AK ramène le problème à deux triangles plus simples."
+    }
+   },
+   {
+    "h": "Une ouverture : le nombre d'or",
+    "p": [
+     "Euclide définit aussi une façon particulière de couper un segment : le tout est au grand morceau ce que le grand est au petit.",
+     "Ce rapport vaut environ 1,618. C'est le nombre d'or, et il ne vient ici que d'une proportion."
+    ],
+    "m": {
+     "img": "img/euc_or.jpg",
+     "cap": "Le tout sur a, et a sur b : le même rapport."
+    }
+   }
+  ],
+  "photo": "img/photo_euclide.jpg"
  }
 ];

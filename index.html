@@ -432,26 +432,59 @@ h1 i.on{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.9,.3,1
 .hero-p{max-width:46ch}
 .hero-p .bio{font-size:clamp(16px,1.35vw,18px);line-height:1.58;margin:0 0 12px;color:#DCD6D6}
 @media (max-width:860px){.hero-in::before{background:rgba(26,20,23,.80)}}
-/* double licence */
-.dl{background:var(--blanc);color:var(--noir-p)}
-.dl-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(28px,6vw,90px);align-items:end}
-.dl .sub{opacity:.8;max-width:58ch}
-.dl-n{margin:0;display:grid;gap:18px}.dl-n div{border-top:1px solid rgba(26,20,23,.22);padding-top:12px;display:flex;align-items:baseline;gap:16px}
-.dl-n dd{margin:0;font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1;color:#6E1F30;min-width:2.6em}.dl-n dt{font-size:16px}
-.dl-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(40px,6vw,72px) 0 0;border-bottom:1px solid rgba(26,20,23,.22)}
-.dl-tabs button{font:inherit;font-family:var(--serif);font-size:clamp(18px,2.1vw,27px);line-height:1.15;color:inherit;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:14px 14px 16px 0;text-align:left;cursor:pointer;opacity:.62}
-.dl-tabs button span{display:block;font-family:var(--sans);font-size:15px;margin-top:6px}
-.dl-tabs button[aria-selected=true]{opacity:1;color:#6E1F30;border-color:#6E1F30}.dl-tabs button:hover{opacity:1}
-.dl-tabs button:focus-visible,.dl-p:focus-visible{outline:2px solid #6E1F30;outline-offset:3px}
-.dl-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,84px);padding-top:clamp(28px,4vw,46px);animation:dlin .5s cubic-bezier(.2,.9,.3,1)}
-.dl-p[hidden]{display:none}@keyframes dlin{from{opacity:0;transform:translateY(12px)}}
-.dl h3{font-family:var(--sans);font-weight:500;font-size:16px;color:#6E1F30;margin:0 0 20px}
-.dl h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.9vw,25px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
-.dl-c p,.dl-r p{font-size:17px;line-height:1.6;margin:0 0 26px;max-width:50ch;opacity:.86}
-.dl-a{grid-column:1/-1;max-width:none;margin:6px 0 0;padding:22px 26px;background:#241C20;color:#F4F1EE;border-radius:4px;font-size:17px;line-height:1.6}.dl-a b{font-weight:500;color:#E3B4BD}
-.dl-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,84px);margin-top:clamp(44px,6vw,72px)}.dl-r h3{grid-column:1/-1}.dl-st{grid-column:1/-1;border-top:3px solid #6E1F30;padding:26px 0 18px;margin-bottom:22px}.dl-st h4{font-size:clamp(24px,2.7vw,36px)}.dl-st p{max-width:72ch;margin-bottom:0}
-@media (max-width:760px){.dl-top,.dl-p,.dl-r{grid-template-columns:minmax(0,1fr)}.dl-tabs button{padding-right:8px;font-size:17px}.dl-tabs button span{display:none}.dl-c+.dl-c{margin-top:14px}}
-@media (prefers-reduced-motion:reduce){.dl-p{animation:none}}
+/* fond clair presque blanc */
+.light{background:#FDFCFB}
+/* parcours */
+.pr{background:var(--noir);color:var(--blanc);padding-block:clamp(70px,9vw,120px)}
+.pr h2{margin:0 0 clamp(34px,5vw,64px);max-width:16ch}
+.gl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:clamp(40px,5vw,66px)}
+.pr .year{font-size:clamp(84px,12.5vw,176px);margin:0}.pr .year .dg:last-child{color:#C9596C}
+.gr{display:grid;gap:18px}.ga{display:flex;gap:10px;justify-content:flex-end}
+.ga button{font:inherit;font-size:26px;line-height:1;width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,241,238,.36);background:none;color:inherit;cursor:pointer}
+.ga button:hover:not(:disabled){background:var(--bord);border-color:var(--bord)}.ga button:disabled{opacity:.3;cursor:default}
+.gc{--r:15px}#gs{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:pan-y}#gs:active{cursor:grabbing}
+#gs::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#C9596C var(--p,0%),rgba(244,241,238,.26) var(--p,0%))}
+#gs::-moz-range-track{height:2px;background:linear-gradient(90deg,#C9596C var(--p,0%),rgba(244,241,238,.26) var(--p,0%))}
+#gs::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border-radius:50%;background:#F4F1EE;border:8px solid #9B2D3F}
+#gs::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#F4F1EE;border:8px solid #9B2D3F}
+#gs:focus-visible{outline:2px solid #E3B4BD;outline-offset:2px;border-radius:6px}
+.gt{display:flex;justify-content:space-between}.gt button{font:inherit;font-size:16px;color:inherit;background:none;border:0;padding:6px 0;width:44px;margin-inline:-7px;text-align:center;opacity:.6;cursor:pointer}.gt button.on{opacity:1;color:#E3B4BD}
+.gv{overflow:hidden;touch-action:pan-y;transition:height .5s cubic-bezier(.2,.9,.3,1)}.gp{display:flex;align-items:flex-start;will-change:transform}
+.pa{flex:0 0 100%;min-width:0;padding-inline:2px}
+.p2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}.p2 h5{margin-top:0}
+.sn{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-bottom:4px}
+.euc{background:#FBFAF8;color:#241C20;border-radius:4px;padding:14px 18px 18px;border:1px solid #E4DDDC}.euc svg{display:block;width:100%;height:auto}
+.euc-c{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}.euc-c label{font-size:15px;display:grid;gap:2px}.euc-c input{width:100%;height:32px;margin:0;accent-color:#9B2D3F;cursor:grab}
+.euc-t{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:14px;padding-top:14px;border-top:1px solid #E4DDDC}.euc-t p{margin:0!important;display:grid;gap:2px;font-size:15px;max-width:none}.euc-t span{opacity:.78}.euc-t b{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.1;color:#9B2D3F;font-variant-numeric:tabular-nums}
+.sheet .pl-b{color:inherit;border-color:currentColor}.sheet .pl-b:hover{color:#fff}.srcs{margin-top:14px;font-size:16px}.srcs a{display:block;margin-top:6px;color:inherit;text-underline-offset:3px}
+.jx{border-radius:4px;overflow:hidden;background:#0a2a8c;aspect-ratio:960/630}.jx video,.jx canvas{display:block;width:100%;height:auto}.jx [hidden]{display:none}.jx canvas{cursor:none;touch-action:none}.jx canvas:focus-visible{outline:2px solid #E3B4BD;outline-offset:-2px}.jb{display:flex;gap:10px;margin-top:14px}.jb [hidden]{display:none}
+.pr button:focus-visible{outline:2px solid #E3B4BD;outline-offset:3px}
+.pa h3{font-family:var(--serif);font-weight:400;font-size:clamp(29px,4vw,50px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.pa .li{font-size:16px;color:#E3B4BD;margin:0 0 24px;max-width:60ch}
+.pa .in{font-size:clamp(18px,1.6vw,21px);line-height:1.55;margin:0;max-width:58ch}
+.pa h5{font-family:var(--sans);font-weight:500;font-size:16px;color:#D08795;margin:clamp(38px,5vw,56px) 0 20px;padding-top:18px;border-top:1px solid rgba(244,241,238,.16)}
+.ms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,52px)}
+.pa h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,24px);line-height:1.22;margin:0 0 8px;text-wrap:balance}
+.mt p{font-size:16.5px;line-height:1.58;margin:0;opacity:.84}
+.fa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,48px);align-items:start;margin-bottom:clamp(38px,5vw,58px)}
+.fa.jo{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.fa.co{grid-template-columns:minmax(0,1fr);gap:22px}.fa.co .fa-t p{max-width:66ch}
+.fa h4{font-size:clamp(23px,2.2vw,30px);margin-bottom:14px}
+.fa-t p{font-size:17px;line-height:1.62;margin:0 0 14px;max-width:52ch}
+.pf{margin:0;min-width:0}.pf figcaption{font-size:14.5px;line-height:1.5;opacity:.76;margin-top:12px}
+.pf svg,.pf img{display:block;width:100%;height:auto;border-radius:3px}.pz{padding:0;border:0;background:#fff;display:block;width:100%;cursor:zoom-in;border-radius:3px}
+.kd{border:1px solid rgba(244,241,238,.18);border-radius:4px;overflow:hidden}.kd-t{padding:10px 16px;font-size:14px;color:#DCD6D6;background:#30262B}
+.kd pre{margin:0;padding:16px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.6;background:#120D10}
+.kd .ko{background:#F4F1EE;color:#241C20}
+.pl-l{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.pl-b,.sv{font:inherit;font-size:15px;color:inherit;background:none;border:1px solid rgba(244,241,238,.36);border-radius:99px;padding:8px 15px;cursor:pointer}
+.pl-b:hover,.sv:hover{background:var(--bord);border-color:var(--bord)}
+.sv{font-size:16px;padding:12px 22px}
+@media (max-width:900px){
+  .gl,.p2{grid-template-columns:minmax(0,1fr)}.gl{gap:14px}.pr .year{font-size:96px}.ga{position:absolute;right:0;top:20px}.gl{position:relative}.gt button{font-size:15px}
+  .euc-c{grid-template-columns:1fr}
+  .fa,.fa.jo,.ms{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.gv{transition:none}}
 </style>
 </head>
 <body>
@@ -475,98 +508,36 @@ h1 i.on{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.9,.3,1
 <section class="s light" id="qui">
   <div class="w two">
     <div class="rv">
-      <h2>Mon travail commence là où le tableur s'arrête.</h2>
-      <p class="sub">Trois ans de mathématiques et d'économie menées de front, puis un master de big data. Ce qui m'intéresse est le moment où un chiffre devient une décision que quelqu'un prend vraiment.</p>
+      <h2>Les maths d'abord, les données ensuite.</h2>
+      <p class="sub">Pendant trois ans, j'ai fait des démonstrations et de l'économie, et presque pas de données. Elles sont arrivées à la toute fin de la licence, avec 383 patients et une question sans réponse évidente. J'ai voulu continuer.</p>
       <p class="sub">Je cherche un stage de fin d'études de six mois, à partir de mars 2027, en Île-de-France.</p>
     </div>
     <div class="ways rv">
-      <div class="way"><h3>Nettoyer</h3><p>Recoder, imputer, contrôler. C'est long, c'est invisible, et tout le reste en dépend.</p></div>
-      <div class="way"><h3>Modéliser</h3><p>Logit, séries temporelles, apprentissage supervisé. Choisir le modèle, et savoir dire pourquoi celui-là.</p></div>
-      <div class="way"><h3>Rendre lisible</h3><p>Une courbe, un tableau de bord, une phrase. Le travail ne compte que s'il arrive jusqu'à celui qui décide.</p></div>
+      <div class="way"><h3>Je vérifie avant de calculer</h3><p>Pour 54 pays africains, trois bases n'écrivaient pas les noms de la même façon. J'ai tout converti, puis contrôlé qu'aucun pays ne manquait ni n'apparaissait deux fois.</p></div>
+      <div class="way"><h3>Je cherche ce qui joue vraiment</h3><p>Les patients âgés rechutaient plus souvent. En séparant l'âge du tabac, c'est surtout le tabac qui ressortait.</p></div>
+      <div class="way"><h3>Je dis ce que je ne sais pas</h3><p>Un lien n'est pas une cause. Chaque projet de cette page se termine par ses limites, écrites noir sur blanc.</p></div>
     </div>
   </div>
 </section>
 
-<section class="chrono" id="chrono">
-  <div class="cpin">
-    <div class="cleft">
-      <div class="year" id="yr"></div>
-      <div class="ybar"><i id="yb"></i></div>
-      <p class="ytag" id="ytag"></p>
-      <div class="ynav"><button type="button" id="yp" data-mag aria-label="Étape précédente">&lsaquo;</button><span id="ycur">1 / 6</span><button type="button" id="ynx" data-mag aria-label="Étape suivante">&rsaquo;</button></div>
-    </div>
-    <div class="cright" id="evs"></div>
-  </div>
-</section>
-
-<section class="s dl" id="licence">
+<section class="pr" id="chrono">
   <div class="w">
-    <div class="dl-top rv">
-      <div>
-        <h2>Deux licences, menées de front.</h2>
-        <p class="sub">Une licence de Mathématiques et une licence d'Économie et Gestion, obtenues ensemble en trois ans à l'Université Évry Paris-Saclay. L'entrée se fait sur sélection, et on suit les cours des deux filières chaque semestre.</p>
-        <p class="sub">D'un côté, j'ai appris à démontrer et à programmer. De l'autre, à comprendre comment se comportent les entreprises, les marchés et les États. La data est l'endroit où les deux se rejoignent.</p>
-      </div>
-      <dl class="dl-n">
-        <div><dd>2</dd><dt>diplômes nationaux</dt></div>
-        <div><dd>3 ans</dd><dt>de 2022 à 2025</dt></div>
-        <div><dd>6</dd><dt>semestres en double cursus</dt></div>
-      </dl>
+    <h2>Mon parcours, année par année.</h2>
+    <div class="gl"><div class="year" id="yr" aria-hidden="true"></div>
+      <div class="gr"><div class="ga"><button type="button" id="yp" aria-label="Année précédente">‹</button><button type="button" id="ynx" aria-label="Année suivante">›</button></div>
+      <div class="gc"><input type="range" id="gs" min="0" max="5" step="0.01" value="0" aria-label="Faire glisser les années"><div class="gt"><button type="button" tabindex="-1" data-n="0">2022</button><button type="button" tabindex="-1" data-n="1">2023</button><button type="button" tabindex="-1" data-n="2">2024</button><button type="button" tabindex="-1" data-n="3">2025</button><button type="button" tabindex="-1" data-n="4">2026</button><button type="button" tabindex="-1" data-n="5">2027</button></div></div></div>
     </div>
-    <div class="dl-tabs" role="tablist" aria-label="Les trois années de licence">
-      <button type="button" role="tab" id="dt1" aria-controls="dp1" aria-selected="true">Première année<span>Les bases</span></button>
-      <button type="button" role="tab" id="dt2" aria-controls="dp2" aria-selected="false" tabindex="-1">Deuxième année<span>Le hasard et les marchés</span></button>
-      <button type="button" role="tab" id="dt3" aria-controls="dp3" aria-selected="false" tabindex="-1">Troisième année<span>L'abstraction et la mesure</span></button>
-    </div>
-    <div class="dl-p" role="tabpanel" id="dp1" aria-labelledby="dt1" tabindex="0">
-      <div class="dl-c"><h3>Mathématiques et informatique</h3>
-        <h4>Langage mathématique et analyse réelle</h4><p>Logique, quantificateurs, démonstration, puis suites, limites et dérivées. On apprend à ne rien affirmer sans preuve, une habitude que je garde devant un tableau de chiffres.</p>
-        <h4>Algèbre linéaire et géométrie</h4><p>Vecteurs, matrices, systèmes d'équations. Un tableau de données est une matrice : ce cours explique ce que fait un programme quand il le transforme.</p>
-        <h4>Algorithmique et programmation impérative</h4><p>Variables, boucles, fonctions, et la façon de découper un problème en étapes.</p></div>
-      <div class="dl-c"><h3>Économie et gestion</h3>
-        <h4>Théories et principes d'économie</h4><p>Offre, demande, prix, rôle de l'État, et les grands courants qui s'opposent sur ces questions.</p>
-        <h4>Économie et statistiques descriptives</h4><p>Moyenne, médiane, dispersion, indices. Savoir résumer une population, et voir ce qu'une moyenne cache.</p>
-        <h4>Histoire économique et comptabilité générale</h4><p>Replacer un chiffre dans son époque, et lire les opérations courantes d'une entreprise.</p></div>
-      <p class="dl-a"><b>Aujourd'hui.</b> Avant chaque modèle, je commence par décrire les données. C'est le réflexe de cette première année.</p>
-    </div>
-    <div class="dl-p" role="tabpanel" id="dp2" aria-labelledby="dt2" tabindex="0" hidden>
-      <div class="dl-c"><h3>Mathématiques et statistiques</h3>
-        <h4>Probabilités et statistiques</h4><p>Variables aléatoires, lois, estimation. C'est ce qui permet de dire si un écart est réel ou dû au hasard.</p>
-        <h4>Analyse numérique et équations différentielles</h4><p>Approcher par le calcul une solution qu'on ne sait pas écrire, et contrôler l'erreur commise.</p>
-        <h4>Algèbre linéaire, séries de fonctions, mathématiques financières</h4><p>Réduire une matrice, approcher une fonction, actualiser des flux et comparer des placements.</p></div>
-      <div class="dl-c"><h3>Économie</h3>
-        <h4>Microéconomie</h4><p>Les choix du consommateur et du producteur, puis la concurrence imparfaite : que se passe-t-il quand quelques entreprises tiennent un marché ?</p>
-        <h4>Macroéconomie et politique économique</h4><p>Croissance, chômage, inflation, et les leviers dont dispose un État.</p>
-        <h4>Monnaie, marchés financiers et commerce international</h4><p>Le rôle des banques et des institutions, et ce que les pays gagnent ou perdent à échanger.</p></div>
-      <p class="dl-a"><b>Aujourd'hui.</b> Le cours de statistiques descriptives s'accompagnait d'une introduction à R. C'est le langage de mes modèles logit sur Yuka et sur le questionnaire climat du CDP.</p>
-    </div>
-    <div class="dl-p" role="tabpanel" id="dp3" aria-labelledby="dt3" tabindex="0" hidden>
-      <div class="dl-c"><h3>Mathématiques</h3>
-        <h4>Topologie, calcul intégral, espaces de fonctions</h4><p>Les cours les plus abstraits du cursus. Ils apprennent à raisonner longtemps sur un objet qu'on ne peut pas dessiner.</p>
-        <h4>Probabilités et statistiques, second niveau</h4><p>Convergence, estimateurs, tests. On passe de l'usage d'un test à la raison pour laquelle il fonctionne.</p>
-        <h4>Analyse numérique et équations différentielles, suite</h4><p>Des méthodes de calcul plus fines, et l'étude de phénomènes qui évoluent dans le temps.</p></div>
-      <div class="dl-c"><h3>Économie</h3>
-        <h4>Économétrie</h4><p>Le cours où les deux licences n'en font plus qu'une : mesurer un effet économique avec un modèle statistique, puis tester s'il tient.</p>
-        <h4>Théorie des jeux et organisation industrielle</h4><p>Comment une entreprise décide quand le résultat dépend aussi de ses concurrents.</p>
-        <h4>Économie publique, croissance et cycles, économie internationale</h4><p>Pourquoi l'État intervient, pourquoi l'activité accélère puis ralentit, comment circulent les capitaux.</p></div>
-      <p class="dl-a"><b>Aujourd'hui.</b> Mon projet de master 2 sur l'aide au développement dans 54 pays africains prolonge ce cours d'économétrie, avec des données de panel.</p>
-    </div>
-    <div class="dl-r rv">
-      <div class="dl-st"><h3>Le stage de fin de licence</h3><h4>Une base de données, un rapport, un jury</h4><p>J'ai terminé la licence par un stage d'analyse de données sous R. Je suis partie d'une base de données que j'ai travaillée et analysée, puis j'ai rédigé un rapport complet en LaTeX. Je l'ai ensuite présenté à l'oral devant un jury. C'est la même démarche que dans mes projets de master : préparer, analyser, écrire, puis défendre ses résultats.</p></div>
-      <h3>Deux autres travaux de cette période</h3>
-      <div><h4>Arkanoid, en langage C</h4><p>Un jeu de casse-briques programmé pour mettre en pratique la programmation impérative.</p></div>
-      <div><h4>Mémoire sur la théorie des proportions</h4><p>Un travail de mathématiques entièrement rédigé en LaTeX.</p></div>
-    </div>
+    <div class="gv"><div class="gp" id="gp"><article class="pa" id="pp0" aria-label="Terminale, 2022"><div class="p2"><div><h3>Terminale</h3><p class="li">Lycée Gaspard Monge, Savigny-sur-Orge. Bac 2022, mention Bien.</p><p class="in">J'ai gardé deux spécialités jusqu'au bac, les maths et la physique-chimie. La double licence m'a permis de continuer les maths et de découvrir l'économie.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Mathématiques</h4><p>Fonctions, intégrales, suites, probabilités. La base dont on se sert dès la première semaine de licence.</p></div><div class="mt"><h4>Physique-chimie</h4><p>Mesurer, comparer la mesure à la théorie, et chercher d'où vient l'écart.</p></div></div></div></div><div class="sn"><button type="button" class="sv" data-n="1">2023, première année de double licence ›</button></div></article><article class="pa" id="pp1" aria-label="Première année de double licence, 2023" inert><div class="p2"><div><h3>Première année de double licence</h3><p class="li">Mathématiques et Économie, Université Évry Paris-Saclay. 2022 à 2023.</p><p class="in">Deux licences en même temps, l'une en Mathématiques, l'autre en Économie et Gestion. L'entrée est sélective. Dans un même semestre, on passe d'une démonstration d'algèbre à un cours de comptabilité.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Algèbre linéaire et géométrie</h4><p>Des vecteurs, des matrices, et la façon dont on passe d'un espace à un autre. On apprend à résoudre un système à dix inconnues comme on en résout un à deux.</p></div><div class="mt"><h4>Analyse réelle et langage mathématique</h4><p>Limites, continuité, dérivées, mais avec les preuves. En terminale on utilisait un théorème, ici il faut dire pourquoi il est vrai.</p></div><div class="mt"><h4>Programmation impérative</h4><p>Variables, conditions, boucles, fonctions. On écrit de petits programmes, puis un plus gros : un jeu.</p></div><div class="mt"><h4>Comptabilité et principes d'économie</h4><p>Enregistrer les opérations d'une entreprise, puis comprendre comment se fixent un prix, une production, un salaire.</p></div></div></div></div><h5>Ce que j'y ai fait</h5><div class="fa jo"><div class="fa-t"><h4>Arkanoid, mon premier jeu</h4><p>Le devoir consistait à refaire le jeu Arkanoid avec Processing. J'ai dessiné le personnage dans sa cage avec des triangles et des ellipses, puis codé les rebonds de la balle sur les murs et la raquette, le score, le meilleur score, les sons et les écrans de début et de fin.</p><p>J'ai été aidée par une professeure, et j'ai surtout appris à chercher une erreur ligne par ligne. Un son qui se répète sans fin, une balle qui traverse la raquette : rien ne marche du premier coup.</p><div class="pl-l"><button type="button" class="pl-b" data-k="arkanoid">Le projet en détail, avec le code</button></div></div><figure class="pf jeu" data-vif="ark"><figcaption>Mon jeu en marche, filmé en janvier 2023.</figcaption></figure></div><div class="sn"><button type="button" class="sv" data-n="0">‹ 2022</button><button type="button" class="sv" data-n="2">2024, deuxième année de double licence ›</button></div></article><article class="pa" id="pp2" aria-label="Deuxième année de double licence, 2024" inert><div class="p2"><div><h3>Deuxième année de double licence</h3><p class="li">Mathématiques et Économie, Université Évry Paris-Saclay. 2023 à 2024.</p><p class="in">L'année la plus dense. Les maths deviennent plus abstraites, et l'économie passe des principes aux modèles.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Équations différentielles</h4><p>Une équation dont l'inconnue est une fonction : la vitesse d'un corps, une population qui grandit. On apprend à la résoudre, et à prouver qu'une solution existe même quand on ne sait pas l'écrire.</p></div><div class="mt"><h4>Probabilités et statistiques</h4><p>Décrire le hasard avec des lois, puis faire le chemin inverse : partir d'un échantillon et dire ce qu'on peut raisonnablement en conclure.</p></div><div class="mt"><h4>Microéconomie</h4><p>Comment décide un consommateur, comment décide une entreprise, puis ce qui change quand elles ne sont que deux ou trois sur un marché.</p></div><div class="mt"><h4>Macroéconomie et commerce international</h4><p>Inflation, chômage, taux d'intérêt, échanges entre pays, et ce qu'un État peut faire ou non.</p></div><div class="mt"><h4>Mathématiques financières</h4><p>Ce que vaut aujourd'hui une somme reçue dans dix ans, comment se construit un emprunt.</p></div></div></div></div><h5>Ce que j'y ai fait</h5><div class="fa"><div class="fa-t"><h4>Un mémoire sur la théorie des proportions</h4><p>Quatorze pages sur les Éléments d'Euclide, rendues en décembre 2023. Je pars de ce qu'il appelle un rapport entre deux grandeurs, au livre V, pour arriver à la géométrie du livre VI.</p><p>Le cœur du mémoire est une démonstration : retrouver le résultat de Thalès uniquement en comparant des aires de triangles, comme le faisait Euclide. Je termine sur le nombre d'or.</p><p>C'est aussi mon premier document entièrement écrit en LaTeX.</p><div class="pl-l"><button type="button" class="pl-b" data-k="euclide">La démonstration, avec une figure à manipuler</button></div></div><figure class="pf"><svg viewBox="0 0 420 270" role="img" aria-label="Triangle ABC coupé par une droite DE parallèle à BC"><rect width="420" height="270" fill="#F4F1EE"/><path d="M91.8 134 L40 230 L380 230 Z" fill="#9B2D3F" fill-opacity=".22"/><path d="M271.8 134 L40 230 L380 230 Z" fill="#241C20" fill-opacity=".16"/><path d="M150 26 L40 230 L380 230 Z" fill="none" stroke="#241C20" stroke-width="2.5" stroke-linejoin="round"/><path d="M91.800 134 L271.800 134" stroke="#9B2D3F" stroke-width="2.500"/><path d="M91.800 134 L380 230 M271.800 134 L40 230" stroke="#241C20" stroke-width="1.300" stroke-dasharray="5 4"/><g font-family="Georgia,serif" font-size="20" fill="#241C20"><text x="144" y="20">A</text><text x="18" y="238">B</text><text x="388" y="238">C</text><text x="66" y="136">D</text><text x="280" y="136">E</text></g></svg><figcaption>La figure de la démonstration. Les triangles BDC et BEC ont la même base et la même hauteur, donc la même aire. Le reste en découle.</figcaption></figure></div><div class="sn"><button type="button" class="sv" data-n="1">‹ 2023</button><button type="button" class="sv" data-n="3">2025, troisième année de double licence ›</button></div></article><article class="pa" id="pp3" aria-label="Troisième année de double licence, 2025" inert><div class="p2"><div><h3>Troisième année de double licence</h3><p class="li">Mathématiques et Économie, Université Évry Paris-Saclay. 2024 à 2025. Deux licences obtenues.</p><p class="in">Les maths pures d'un côté, l'entreprise de l'autre. Et au second semestre, ma première vraie étude statistique.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Calcul intégral et topologie</h4><p>Mesurer des ensembles compliqués, et définir proprement ce que veut dire « être proche ». C'est là-dessus que reposent les probabilités de troisième année.</p></div><div class="mt"><h4>Probabilités, second niveau</h4><p>Ce qui se passe quand on répète une expérience un très grand nombre de fois, et pourquoi la moyenne finit par se stabiliser.</p></div><div class="mt"><h4>Finance d'entreprise</h4><p>Lire la situation financière d'une société, choisir entre deux investissements, arbitrer entre emprunt et fonds propres.</p></div><div class="mt"><h4>Organisation industrielle</h4><p>Pourquoi deux concurrents baissent leurs prix, ou s'entendent pour ne pas le faire.</p></div><div class="mt"><h4>Méthodes quantitatives et économétrie</h4><p>Mesurer un lien économique avec un modèle, et vérifier qu'il n'est pas dû au hasard.</p></div><div class="mt"><h4>Économie publique, croissance et cycles</h4><p>Quand un marché ne suffit pas, et pourquoi une économie accélère puis ralentit.</p></div></div></div></div><h5>Ce que j'y ai fait</h5><div class="fa"><div class="fa-t"><h4>Le stage de fin de licence : 383 patients et une question</h4><p>Le stage prenait la forme d'un projet statistique sous R. J'ai travaillé sur une base publique de 383 patients suivis au moins dix ans après un cancer de la thyroïde. Chez 108 d'entre eux, il est revenu.</p><p>Ma question : l'âge et le tabac augmentent-ils ce risque, chacun de leur côté ? Les patients plus âgés rechutaient davantage, mais ils étaient aussi plus nombreux à fumer. Il fallait séparer les deux.</p><p>À âge égal, le tabac ajoute environ 37 points de probabilité de récidive. J'ai rendu un rapport de 23 pages, puis je l'ai défendu devant un jury. Je voulais continuer en statistiques, et le master était la suite.</p><div class="pl-l"><button type="button" class="pl-b" data-k="licence">L'étude complète, étape par étape</button></div></div><figure class="pf"><button type="button" class="pz" data-src="img/lic_age.jpg" aria-label="Agrandir : Récidive du cancer selon l'âge"><img src="img/lic_age.jpg" alt="Récidive du cancer selon l'âge" loading="lazy"></button><figcaption>Un des graphiques de mon rapport. L'âge médian est plus élevé chez les patients qui ont rechuté.</figcaption></figure></div><div class="sn"><button type="button" class="sv" data-n="2">‹ 2024</button><button type="button" class="sv" data-n="4">2026, première année de master ›</button></div></article><article class="pa" id="pp4" aria-label="Première année de master, 2026" inert><div class="p2"><div><h3>Première année de master</h3><p class="li">Big Data, Analyse et Business Intelligence, Université Sorbonne Paris Nord. 2025 à 2026.</p><p class="in">C'est ici que la data commence vraiment. Presque chaque matière se termine par un projet, à deux ou en groupe, souvent avec un oral.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Bases de données et SQL</h4><p>Relier des tables, écrire des requêtes, puis confier des règles à la base elle-même avec des procédures et des déclencheurs.</p></div><div class="mt"><h4>Big data</h4><p>Que faire quand un fichier est trop lourd ou que les données arrivent sans arrêt : PySpark pour répartir le calcul, Kafka pour recevoir un flux.</p></div><div class="mt"><h4>Économétrie</h4><p>Expliquer une réponse par oui ou par non, une note, ou une série qui évolue dans le temps. La suite directe de mon stage de licence.</p></div><div class="mt"><h4>Programmation et MLOps</h4><p>Découper un programme en modules, garder la trace des versions du code, des données et du modèle.</p></div><div class="mt"><h4>Conception et conduite de projet</h4><p>Écouter un besoin, écrire un cahier des charges, tenir un planning à plusieurs.</p></div></div></div></div><h5>Ce que j'y ai fait</h5><div class="fa"><div class="fa-t"><h4>Huit projets, et un premier travail en entreprise</h4><p>Le plus parlant est la surveillance de tension artérielle, montée à deux de bout en bout : des mesures simulées, des règles d'alerte, un tableau de bord Kibana.</p><p>En mai et juin 2026, j'ai travaillé en intérim chez Hachette, à Longjumeau, au crédit clients du centre de traitement des retours. Une erreur de saisie n'y est plus une ligne à corriger, c'est un client mal remboursé.</p><div class="pl-l"><button type="button" class="pl-b" data-k="tension">Tension artérielle</button><button type="button" class="pl-b" data-k="ventes">Ventes en SQL</button><button type="button" class="pl-b" data-k="homicides">Homicides, PySpark</button><button type="button" class="pl-b" data-k="econometrie">Yuka et climat</button><button type="button" class="pl-b" data-k="unigo">UniGo</button><button type="button" class="pl-b" data-k="reseaux">Réseaux sociaux</button><button type="button" class="pl-b" data-k="traduction">Traduction</button><button type="button" class="pl-b" data-k="resnet">DVC</button></div></div><figure class="pf"><button type="button" class="pz" data-src="img/tension_kibana.jpg" aria-label="Agrandir : Tableau de bord Kibana du projet de tension artérielle"><img src="img/tension_kibana.jpg" alt="Tableau de bord Kibana du projet de tension artérielle" loading="lazy"></button><figcaption>Notre tableau de bord, mars 2026.</figcaption></figure></div><div class="sn"><button type="button" class="sv" data-n="3">‹ 2025</button><button type="button" class="sv" data-n="5">2027, deuxième année de master ›</button></div></article><article class="pa" id="pp5" aria-label="Deuxième année de master, 2027" inert><div class="p2"><div><h3>Deuxième année de master</h3><p class="li">Big Data, Analyse et Business Intelligence, Université Sorbonne Paris Nord. 2026 à 2027, en cours.</p><p class="in">Les projets deviennent plus longs, et on me demande surtout de justifier mes choix.</p></div><div><h5>Ce que j'y ai appris</h5><div class="ms"><div class="mt"><h4>Économétrie de panel</h4><p>Suivre les mêmes pays pendant des années, pour comparer chacun à lui-même plutôt qu'à son voisin.</p></div><div class="mt"><h4>Programmation épurée</h4><p>Écrire un code que quelqu'un d'autre peut relire, tester et modifier sans m'appeler.</p></div><div class="mt"><h4>Mathématiques du big data et cryptographie</h4><p>Compresser un texte, casser un chiffre par les fréquences, comprendre ce qui protège une connexion.</p></div><div class="mt"><h4>Power BI</h4><p>Je m'y forme en ce moment, avec DAX et Power Query, et je prépare la certification Microsoft.</p></div></div></div></div><h5>Ce que j'y ai fait</h5><div class="fa"><div class="fa-t"><h4>Ce sur quoi je travaille</h4><p>Un projet de groupe sur l'aide au développement dans 54 pays africains, où je m'occupe de réunir et de contrôler les données. Un détecteur de paiements frauduleux, écrit à trois.</p><p>Je cherche maintenant mon stage de fin d'études : six mois à partir de mars 2027, en Île-de-France.</p><div class="pl-l"><button type="button" class="pl-b" data-k="apd">Aide au développement</button><button type="button" class="pl-b" data-k="fraude">Détecteur de fraude</button><button type="button" class="pl-b" data-k="crypto">Compression et cryptographie</button></div></div><figure class="pf"><button type="button" class="pz" data-src="img/apd_corr.jpg" aria-label="Agrandir : Matrice de corrélation du projet sur l'aide au développement"><img src="img/apd_corr.jpg" alt="Matrice de corrélation du projet sur l'aide au développement" loading="lazy"></button><figcaption>Le contrôle des variables, avant toute estimation.</figcaption></figure></div><div class="sn"><button type="button" class="sv" data-n="4">‹ 2026</button></div></article></div></div>
   </div>
 </section>
 
 <section class="stage light" id="trav">
   <div class="pin">
-    <h2>Onze projets. Faites tourner.</h2>
+    <h2>Quatorze projets. Faites tourner.</h2>
     <div class="ringbox" id="rb"><div class="ring" id="ring"></div></div>
     <div class="ringnav">
       <button type="button" id="pv" data-mag aria-label="Projet précédent">&lsaquo;</button>
-      <span class="cnt" id="cnt" aria-live="polite">1 / 11</span>
+      <span class="cnt" id="cnt" aria-live="polite">1 / 14</span>
       <button type="button" id="nx" data-mag aria-label="Projet suivant">&rsaquo;</button>
     </div>
     <div class="dots" id="dots"></div>
@@ -830,94 +801,93 @@ addEventListener('scroll',()=>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-/* ─── la chronologie : l'année roule, chiffre par chiffre ─── */
+/* ─── le parcours : l'année roule, chiffre par chiffre ─── */
 (()=>{
-  const Y=[
-   {y:2022,tag:"Le point de départ.",
-    h:"Baccalauréat, puis une double licence sélective",
-    pl:"Lycée Gaspard Monge, puis Université d'Évry Paris-Saclay",
-    d:["Bac mathématiques et physique-chimie obtenu en juin. En septembre, j'entre en double licence Mathématiques et Économie : une formation sélective et bidisciplinaire sur trois ans, qui mène à deux diplômes au lieu d'un.",
-       "On n'y choisit pas entre les deux matières. On fait les deux, en entier, en même temps."],
-    k:["Deux diplômes","Formation sélective","Trois ans"]},
-
-   {y:2023,tag:"Les fondations.",
-    h:"Apprendre à démontrer, et apprendre à programmer",
-    pl:"Première année de double licence",
-    d:["Langage mathématique, analyse réelle, algèbre linéaire et géométrie. En économie, théories et principes d'économie, histoire économique, comptabilité générale et statistiques descriptives.",
-       "Et, dès cette première année, algorithmique et programmation. C'est là que tout le reste a commencé."],
-    k:["Algorithmique","Analyse réelle","Algèbre linéaire","Principes d'économie","Comptabilité"]},
-
-   {y:2024,tag:"Les outils.",
-    h:"Probabilités, statistiques, et les premières lignes de R",
-    pl:"Deuxième année de double licence",
-    d:["Probabilités, statistiques, analyse numérique, mathématiques financières. Statistiques descriptives et introduction à R. En économie, microéconomie, macroéconomie, monnaie et marchés financiers, commerce international.",
-       "Les probabilités et les statistiques de cette année-là sont exactement ce sur quoi reposent mes modèles d'aujourd'hui."],
-    k:["Probabilités","Statistiques","R","Analyse numérique","Maths financières"]},
-
-   {y:2025,tag:"L'abstraction, puis le changement d'échelle.",
-    h:"Licence obtenue. Entrée en master de big data",
-    pl:"Troisième année à Évry, puis Sorbonne Paris Nord",
-    d:["Topologie, calcul intégral, espaces de fonctions, équations différentielles. En économie, économétrie, théorie des jeux, organisation industrielle, économie publique, croissance et cycles.",
-       "L'économétrie de cette année-là se retrouve directement dans mes modèles de master."],
-    k:["Économétrie","Topologie","Calcul intégral","Théorie des jeux"]},
-
-   {y:2026,tag:"Le volume, et le premier salaire.",
-    h:"Master 1 : les données ne tiennent plus sur un poste",
-    pl:"Master Big Data, Analyse et Business Intelligence",
-    d:["PySpark sur 910 416 lignes, Word2Vec sur des corpus de films et d'avis, conception complète d'une application de covoiturage étudiant, conduite de projet, data visualisation, économétrie des séries temporelles.",
-       "En mai et juin, crédit clients au centre de traitement des retours de Hachette à Longjumeau. Première confrontation aux données d'une vraie entreprise."],
-    k:["PySpark","Word2Vec","UniGo","Hachette","Séries temporelles"]},
-
-   {y:2027,tag:"Maintenant.",
-    h:"Master 2, et la recherche d'un stage de fin d'études",
-    pl:"En cours",
-    d:["Pipeline Kafka de surveillance en temps réel, modèles logit sous R sur 552 entreprises, détecteur d'anomalies en code propre, cryptographie et sécurité des données.",
-       "Je cherche un stage de six mois, à partir de mars 2027, en Île-de-France."],
-    k:["Kafka","Logit sous R","Clean Code","Stage recherché"]}
-  ];
-  const yr=document.getElementById('yr'), evs=document.getElementById('evs');
-  if(!yr) return;
-  for(let i=0;i<4;i++){
-    const d=document.createElement('span'); d.className='dg';
-    const st=document.createElement('span'); st.className='st';
-    for(let n=0;n<10;n++){ const b=document.createElement('b'); b.textContent=n; st.appendChild(b); }
-    d.appendChild(st); yr.appendChild(d);
-  }
-  const strips=[...yr.querySelectorAll('.st')];
-  Y.forEach((e,i)=>{
-    const el=document.createElement('article'); el.className='ev'+(i===0?' on':'');
-    el.innerHTML=`<h3>${e.h}</h3><p class="lieu">${e.pl}</p>`
-      + e.d.map(x=>`<p>${x}</p>`).join('')
-      + `<ul>${e.k.map((t,n)=>`<li${n===0?' class="k"':''}>${t}</li>`).join('')}</ul>`;
-    evs.appendChild(el);
+  const yr=document.getElementById('yr'); if(!yr) return;
+  for(let i=0;i<4;i++){ const d=document.createElement('span'); d.className='dg'; const st=document.createElement('span'); st.className='st';
+    for(let n=0;n<10;n++){ const b=document.createElement('b'); b.textContent=n; st.appendChild(b); } d.appendChild(st); yr.appendChild(d); }
+  const st=[...yr.querySelectorAll('.st')], A=[...document.querySelectorAll('.pa')], sec=document.getElementById('chrono'), gs=document.getElementById('gs'), gp=document.getElementById('gp'), gv=gp.parentNode, T=[...document.querySelectorAll('.gt button')], yp=document.getElementById('yp'), nx=document.getElementById('ynx'), M=A.length-1;
+  let cur=0, pos=0, an=0;
+  const haut=()=>{ gv.style.height=A[cur].offsetHeight+'px'; };
+  function annee(i){ const s=T[i].textContent; st.forEach((x,k)=>x.style.transform=`translateY(-${+s[k]*0.82}em)`); T.forEach((t,k)=>t.classList.toggle('on',k===i)); gs.setAttribute('aria-valuetext',A[i].getAttribute('aria-label')); yp.disabled=i===0; nx.disabled=i===M; }
+  function place(p){ pos=p; gp.style.transform=`translate3d(${-p*100}%,0,0)`; gs.value=p; gs.style.setProperty('--p',p/M*100+'%'); annee(Math.round(p)); }
+  function go(i,remonte){ i=Math.max(0,Math.min(M,i)); cur=i; A.forEach((a,k)=>a.inert=k!==i); haut(); cancelAnimationFrame(an); sec.dispatchEvent(new CustomEvent('an',{detail:i}));
+    if(remonte){ const y=document.querySelector('.gl').getBoundingClientRect().top; scrollTo({top:scrollY+y-24,behavior:RM?'auto':'smooth'}); }
+    if(RM){ place(i); return; }
+    const a=pos,t0=performance.now(); (function f(t){ const k=Math.min(1,Math.max(0,(t-t0)/520)), e=1-Math.pow(1-k,3); place(a+(i-a)*e); if(k<1) an=requestAnimationFrame(f); })(t0); }
+  gs.addEventListener('input',()=>{ cancelAnimationFrame(an); place(+gs.value); });
+  gs.addEventListener('change',()=>go(Math.round(+gs.value)));
+  gs.addEventListener('keydown',e=>{ const d={ArrowRight:1,ArrowUp:1,PageUp:1,ArrowLeft:-1,ArrowDown:-1,PageDown:-1}[e.key]; if(d){ e.preventDefault(); go(cur+d); } });
+  yp.addEventListener('click',()=>go(cur-1)); nx.addEventListener('click',()=>go(cur+1));
+  T.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+  let sx=0,sy=0,ax=0;
+  gv.addEventListener('pointerdown',e=>{ ax=0; if(e.button||e.target.closest('button,pre,canvas,video,a')) return; if(e.pointerType==='mouse'&&e.target.closest('p,h3,h4,h5,figcaption')) return; ax=1; sx=e.clientX; sy=e.clientY; });
+  gv.addEventListener('pointermove',e=>{ if(!ax) return; const dx=e.clientX-sx, dy=e.clientY-sy; if(ax===1){ if(Math.abs(dx)<9&&Math.abs(dy)<9) return; if(Math.abs(dy)>Math.abs(dx)){ ax=0; return; } ax=2; gv.setPointerCapture(e.pointerId); cancelAnimationFrame(an); } place(Math.max(0,Math.min(M,cur-dx/gv.clientWidth))); });
+  const fin=e=>{ if(ax===2){ const dx=e.clientX-sx; go(e.type==='pointercancel'||Math.abs(dx)<50?cur:cur-Math.sign(dx)); } ax=0; };
+  gv.addEventListener('pointerup',fin); gv.addEventListener('pointercancel',fin);
+  new ResizeObserver(haut).observe(gp); A.forEach(a=>new ResizeObserver(haut).observe(a));
+  place(0); haut();
+  sec.addEventListener('click',e=>{
+    const v=e.target.closest('.sv'); if(v){ go(+v.dataset.n,true); return; }
+    const z=e.target.closest('.pz'); if(z){ const lb=document.getElementById('lb'), i=lb.querySelector('img'); i.src=z.dataset.src; i.alt=z.querySelector('img').alt; lb.querySelector('p').textContent=''; lb.classList.add('on'); lb.querySelector('button').focus(); return; }
+    const p=e.target.closest('.pl-b'); if(p){ const n=window.PROJETS.findIndex(x=>x.k===p.dataset.k), c=document.querySelectorAll('#ring .card')[n]; if(c) c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); }
   });
-  const cards=[...evs.children], tag=document.getElementById('ytag'), bar=document.getElementById('yb');
-  let cur=-1;
-  function setYear(v){
-    const s=String(v);
-    strips.forEach((st,i)=>{ st.style.transform=`translateY(-${+s[i]*0.82}em)`; });
-  }
-  function show(i){
-    if(i===cur) return; cur=i;
-    setYear(Y[i].y);
-    tag.textContent=Y[i].tag;
-    bar.style.width=((i+1)/Y.length*100)+'%';
-    cards.forEach((c,k)=>c.classList.toggle('on',k===i));
-  }
-  show(0);
-  const yp=document.getElementById('yp'),ynx=document.getElementById('ynx'),yc=document.getElementById('ycur');
-  function goY(d){ const n=Math.min(Y.length-1,Math.max(0,(cur<0?0:cur)+d)); show(n); if(yc) yc.textContent=(n+1)+' / '+Y.length; }
-  if(yc) yc.textContent='1 / '+Y.length;
-  if(yp) yp.addEventListener('click',()=>goY(-1));
-  if(ynx) ynx.addEventListener('click',()=>goY(1));
-  const sec=document.getElementById('chrono');
-  addEventListener('scroll',()=>{
-    const r=sec.getBoundingClientRect(), h=sec.offsetHeight-innerHeight;
-    if(h<=0) return;
-    const p=Math.min(1,Math.max(0,-r.top/h));
-    show(Math.min(Y.length-1, Math.floor(p*Y.length*0.999)));
-  },{passive:true});
 })();
+
+/* ─── éléments vivants : le jeu et la figure d'Euclide, montés dans la page ou dans une fiche ─── */
+window.VIF={
+ark(f){
+  const sec=f.closest('#chrono'), sheet=f.closest('.sheet'), cap=f.querySelector('figcaption'), cap0=cap.textContent;
+  cap.insertAdjacentHTML('beforebegin','<div class="jx"><video src="img/arkanoid.mp4" poster="img/ark_titre.jpg" muted loop playsinline preload="none" aria-label="Mon jeu Arkanoid en marche"></video><canvas width="960" height="630" hidden tabindex="0" aria-label="Arkanoid jouable. Souris, doigt ou flèches pour bouger la raquette, espace pour lancer."></canvas></div><div class="jb"><button type="button" class="pl-b">Jouer</button><button type="button" class="pl-b" hidden>Revoir la vidéo</button></div>');
+  const c=f.querySelector('canvas'), x=c.getContext('2d'), v=f.querySelector('video'), [bj,bv]=f.querySelectorAll('.jb button');
+  const D=10,V=10,RY=590,RL=100,RH=20,X0=30,X1=680,Y0=30,CX=(X0+X1)/2, BX=255,BY=100,BW=200,BH=200, fond=new Image();
+  let bx,by,vx,vy,rx=CX,score=0,top=0,etat=0,jeu=false,ici=!sec,vu=false,id=0,t0=0,g=0;
+  const ok=()=>ici&&vu&&c.isConnected&&(!sheet||sheet.classList.contains('on'));
+  function init(){ rx=CX; bx=rx; by=RY-D/2-RH/2; const a=(5+2*Math.random())*Math.PI/4; vx=V*Math.cos(a); vy=V*Math.sin(a); score=0; }
+  function pas(){
+    if(g) rx+=g*14; rx=Math.max(X0+RL/2,Math.min(X1-RL/2,rx));
+    if(etat!==1) return;
+    let nx=bx+vx, ny=by+vy;
+    if(nx>X1-D/2||nx<X0+D/2){ vx*=-1; nx=nx>X1-D/2?X1-D/2:X0+D/2; }
+    if(ny>630-D/2){ etat=2; ny=630-D/2; } else if(ny<Y0+D/2){ vy*=-1; ny=Y0+D/2; }
+    const h=RY-D/2-RH/2;
+    if(by<=h&&ny>=h&&nx<=rx+RL/2&&nx>=rx-RL/2){ ny=h; vy*=-1; }
+    if(nx>=BX&&nx<=BX+BW&&ny>=BY&&ny<=BY+BH){ if(bx<=BX||bx>=BX+BW) vx*=-1; if(by<=BY||by>=BY+BH) vy*=-1; score+=10; top=Math.max(top,score); nx=bx+vx; ny=by+vy; }
+    bx=nx; by=ny;
+  }
+  function txt(s,X,Y,t){ x.font='700 '+t+'px ui-monospace,Menlo,Consolas,monospace'; x.fillStyle='#fff'; x.fillText(s,X,Y); }
+  function dessin(){
+    x.fillStyle='#0a2a8c'; x.fillRect(0,0,960,630); if(fond.complete&&fond.naturalWidth) x.drawImage(fond,0,0,960,630);
+    txt(score,810,118,22); txt(top,810,222,22);
+    x.lineWidth=4; x.strokeStyle='#000'; x.fillStyle='#fff'; x.beginPath(); x.roundRect(rx-RL/2,RY-RH/2,RL,RH,10); x.fill(); x.stroke();
+    x.beginPath(); x.arc(bx,by,D/2+1,0,7); x.stroke(); x.fill();
+    if(etat!==1){ x.fillStyle='rgba(8,12,40,.62)'; x.fillRect(120,372,470,132); txt(etat?'GAME OVER':'GET READY',150,430,50); txt('Clic ou espace pour jouer',150,474,22); }
+  }
+  function boucle(t){ id=0; if(!(jeu&&ok())) return; if(t-t0>=22){ t0=t; pas(); dessin(); } id=requestAnimationFrame(boucle); }
+  function maj(){ if(jeu&&ok()&&!id) id=requestAnimationFrame(boucle); if(!jeu&&ok()&&!RM) v.play().catch(()=>{}); else v.pause(); }
+  const lance=()=>{ if(etat===2) init(); if(etat!==1) etat=1; };
+  const bouge=e=>{ const r=c.getBoundingClientRect(); rx=(e.clientX-r.left)/r.width*960; };
+  bj.addEventListener('click',()=>{ jeu=true; if(!fond.src) fond.src='img/ark_fond.jpg'; etat=0; init(); v.hidden=true; c.hidden=false; bj.hidden=true; bv.hidden=false; cap.textContent='La raquette suit la souris, le doigt ou les flèches. Mes règles de rebond, réécrites en JavaScript pour tourner dans le navigateur.'; c.focus({preventScroll:true}); maj(); });
+  bv.addEventListener('click',()=>{ jeu=false; g=0; v.hidden=false; c.hidden=true; bj.hidden=false; bv.hidden=true; cap.textContent=cap0; bj.focus({preventScroll:true}); maj(); });
+  c.addEventListener('pointermove',bouge); c.addEventListener('pointerdown',e=>{ bouge(e); c.focus({preventScroll:true}); lance(); });
+  c.addEventListener('keydown',e=>{ if(e.key===' '){ e.preventDefault(); lance(); } if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); g=e.key==='ArrowLeft'?-1:1; } });
+  c.addEventListener('keyup',()=>g=0); c.addEventListener('blur',()=>g=0);
+  v.addEventListener('click',()=>v.paused?v.play():v.pause());
+  if(sec) sec.addEventListener('an',e=>{ ici=e.detail===1; maj(); });
+  new IntersectionObserver(e=>{ vu=e[e.length-1].isIntersecting; maj(); },{threshold:.25}).observe(c.parentNode);
+},
+euclide(f){
+  const cap=f.querySelector('figcaption');
+  cap.insertAdjacentHTML('beforebegin','<div class="euc"><svg viewBox="0 0 640 400" role="img" aria-label="Triangle ABC coupé par une droite DE parallèle à BC"><g class="euc-s"></g></svg><div class="euc-c"><label>Déplacer la droite DE<input type="range" min="15" max="88" value="55"></label><label>Déplacer le sommet A<input type="range" min="90" max="550" value="250"></label></div><div class="euc-t"><p><span>aire de BDC</span><b></b></p><p><span>aire de BEC</span><b></b></p><p><span>AD / AB</span><b></b></p><p><span>AE / AC</span><b></b></p><p><span>DE / BC</span><b></b></p></div></div>');
+  const [a,b]=f.querySelectorAll('input'), s=f.querySelector('.euc-s'), o=[...f.querySelectorAll('.euc-t b')];
+  const B=[60,350],C=[580,350], n=(v,k)=>v.toFixed(k).replace('.',','), d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]), ar=(p,q,r)=>Math.abs((q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1]))/2;
+  function f1(){ const A=[+b.value,42], t=a.value/100, P=(p,q)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t], D=P(A,B), E=P(A,C), z=(...q)=>q.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '), T=(l,p,x,y)=>`<text x="${p[0]+x}" y="${p[1]+y}">${l}</text>`;
+    s.innerHTML=`<polygon points="${z(D,B,C)}" fill="#9B2D3F" fill-opacity=".34"/><polygon points="${z(E,B,C)}" fill="#241C20" fill-opacity=".2"/><polygon points="${z(A,B,C)}" fill="none" stroke="#241C20" stroke-width="2.5" stroke-linejoin="round"/><path d="M${z(D)}L${z(C)}M${z(B)}L${z(E)}" stroke="#241C20" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M${z(D)}L${z(E)}" stroke="#9B2D3F" stroke-width="3.5"/><g font-family="Georgia,serif" font-size="24" fill="#241C20">${T('A',A,-8,-12)}${T('B',B,-28,10)}${T('C',C,12,10)}${T('D',D,-30,4)}${T('E',E,13,4)}</g>`;
+    [Math.round(ar(B,D,C)/100),Math.round(ar(B,E,C)/100)].forEach((v,i)=>o[i].textContent=v);
+    [d(A,D)/d(A,B),d(A,E)/d(A,C),d(D,E)/d(B,C)].forEach((v,i)=>o[i+2].textContent=n(v,3)); }
+  a.addEventListener('input',f1); b.addEventListener('input',f1); f1();
+}};
+document.querySelectorAll('#chrono [data-vif]').forEach(f=>VIF[f.dataset.vif](f));
 
 /* ─── l'anneau des travaux ─── */
 (()=>{
@@ -980,7 +950,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
   const sheet=document.getElementById('sheet'), sin=document.getElementById('sheetin');
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const preuve=(m,h)=> m.img
+  const preuve=(m,h)=> m.vif ? `<figure class="pv" data-vif="${m.vif}"><figcaption>${m.cap}</figcaption></figure>` : m.img
     ? `<figure class="pv"><button type="button" class="zoom" data-src="${m.img}" data-cap="${esc(m.cap)}" aria-label="Agrandir l'image : ${esc(m.cap)}"><img src="${m.img}" alt="${esc(m.cap)}" loading="lazy"></button><figcaption>${m.cap}</figcaption></figure>`
     : `<figure class="pv"><div class="cell"><div class="cell-t">${esc(m.file)}</div><pre class="cell-c" tabindex="0"><code>${esc(m.code)}</code></pre>${m.out?`<pre class="cell-o" tabindex="0"><samp>${esc(m.out)}</samp></pre>`:''}</div><figcaption>${m.cap}</figcaption></figure>`;
   let retour=null, vu=null;
@@ -991,9 +961,9 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
       + `<div class="fq"><section><h4>La question</h4><p>${w.q}</p></section><section><h4>Mon rôle</h4><p>${w.role}</p></section></div>`
       + `<ol class="pts">${w.s.map((x,k)=>`<li class="pt"><div class="pt-t"><span class="pt-n">${k+1}<i>/${w.s.length}</i></span><h4>${x.h}</h4>${x.p.map(p=>`<p>${p}</p>`).join('')}</div>${preuve(x.m)}</li>`).join('')}</ol>`
       + `<div class="fr"><h4>Ce qu'il faut retenir</h4><dl>${w.res.map(([k,v])=>`<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl></div>`
-      + `<div class="fq"><section><h4>Les limites</h4><p>${w.lim}</p></section><section><h4>Outils et méthodes</h4><p class="tl">${w.tl.map(t=>`<span>${t}</span>`).join('')}</p>${w.repo?`<a class="lk" href="${w.repo}" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>`:''}</section></div>`
+      + `<div class="fq"><section><h4>Les limites</h4><p>${w.lim}</p></section><section><h4>Outils et méthodes</h4><p class="tl">${w.tl.map(t=>`<span>${t}</span>`).join('')}</p>${w.repo?`<a class="lk" href="${w.repo}" target="_blank" rel="noopener">Voir le dépôt sur GitHub</a>`:''}${w.src?`<div class="srcs">Pour aller plus loin${w.src.map(([a,b])=>`<a href="${b}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`:''}</section></div>`
       + `<button type="button" class="suiv" data-n="${n1}"><img src="${n.photo}" alt="" loading="lazy"><span><em>Projet suivant</em><b>${n.t}</b></span></button>`;
-    sheet.scrollTop=0; sheet.classList.add('on'); document.body.style.overflow='hidden';
+    sheet.scrollTop=0; sheet.classList.add('on'); sin.querySelectorAll('[data-vif]').forEach(f=>VIF[f.dataset.vif](f)); document.body.style.overflow='hidden';
     document.getElementById('fh3').focus({preventScroll:true}); aller(i);
     if(vu) vu.disconnect();
     if(!RM && 'IntersectionObserver' in window){
@@ -1014,7 +984,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   addEventListener('keydown',e=>{
     if(e.key==='Escape'){ if(lb.classList.contains('on')) lbferme(); else close(); }
     if(e.key==='Tab'&&sheet.classList.contains('on')&&!lb.classList.contains('on')){
-      const f=[...sheet.querySelectorAll('button,a[href],pre[tabindex]')]; if(!f.length) return;
+      const f=[...sheet.querySelectorAll('button,a[href],pre[tabindex],canvas,input')]; if(!f.length) return;
       if(e.shiftKey&&(document.activeElement===f[0]||document.activeElement.id==='fh3')){ e.preventDefault(); f[f.length-1].focus(); }
       else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); }
     }
@@ -1209,10 +1179,6 @@ v.addEventListener('click',()=>{const i=lb.querySelector('img');i.src='img/cv.jp
 lb.addEventListener('click',()=>{lb.classList.remove('lcv');v.focus({preventScroll:true});});
 if(window.claude&&window.claude.use){d.style.display='none';window.claude.use('downloads').then(dl=>{if(!dl)return;d.style.display='';d.addEventListener('click',async e=>{e.preventDefault();try{const r=await fetch(n);await dl.save({filename:n,data:await r.blob()});}catch(_){}});}).catch(()=>{});}
 })();
-</script>
-<script>
-(()=>{const T=[...document.querySelectorAll('.dl-tabs button')];const go=(i,f)=>T.forEach((t,k)=>{const o=k===i;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!o;if(o&&f)t.focus();});
-T.forEach((t,i)=>{t.addEventListener('click',()=>go(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();go((i+d+T.length)%T.length,true);}});});})();
 </script>
 </body>
 </html>
